@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "title": "LinSpectacles Encyclopedia",
-  "version": "0.0.14",
-  "reviewed": "2026-11-16",
-  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware. Current LinSpectacles coverage includes the established inspector family plus TTY/PTY, XDG Desktop Portal, TPM/measured-boot, Linux input-device, desktop-entry/MIME integration, CPU microcode and Device Tree terminology, and Kernel Crypto API registry terminology. This revision also covers read-only KVM/libvirt/QEMU host, local domain, snapshot and current guest-environment terminology.",
+  "version": "0.0.15",
+  "reviewed": "2026-11-28",
+  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware. Current LinSpectacles coverage includes the established inspector family plus TTY/PTY, XDG Desktop Portal, TPM/measured-boot, Linux input-device, desktop-entry/MIME integration, CPU microcode and Device Tree terminology, and Kernel Crypto API registry terminology. This revision also covers read-only KVM/libvirt/QEMU host, local domain, snapshot and current guest-environment terminology. Path Inspector 0.1.6 coverage now includes Hex/ASCII viewing, conservative byte-signature identification, source identity, bounded embedded metadata, and selected-target scan/completeness concepts, informed by the Beespector Byte Library without duplicating its catalogue.",
   "categories": [
     "Linux Basics & Identity",
     "Kernel & Modules",
@@ -12042,6 +12042,568 @@
       "sources": [
         "kernel-proc",
         "systemd-detect-virt"
+      ]
+    },
+    {
+      "id": "file.parent-traversal",
+      "term": "Parent directory traversal",
+      "category": "Security & SELinux",
+      "aliases": [],
+      "summary": "The execute/search permission needed on each parent directory to resolve a pathname.",
+      "details": "File access can fail even when the selected file itself has permissive mode bits because an ancestor directory blocks pathname traversal.",
+      "why_it_matters": "Path Inspector checks selected-account access with parent traversal requirements.",
+      "caution": "Read access on a directory is not the same as search/traversal permission; SELinux can impose additional restrictions.",
+      "related": [
+        "security.dac",
+        "security.effective-access",
+        "security.acl"
+      ],
+      "sources": [
+        "access2",
+        "acl5"
+      ]
+    },
+    {
+      "id": "file.scan-boundary",
+      "term": "Same-device recursive scan",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A recursive filesystem walk constrained to the starting object’s filesystem identity.",
+      "details": "Path Inspector excludes symlink traversal and can use st_dev to avoid crossing onto another mounted filesystem during explicit recursive operations.",
+      "why_it_matters": "Keeps selected-target inspections bounded to the filesystem scope the user chose.",
+      "caution": "Same-device containment does not guarantee every entry remains stable or readable while scanning.",
+      "related": [
+        "file.device-id",
+        "file.symlink",
+        "storage.mount"
+      ],
+      "sources": [
+        "stat2",
+        "symlink7"
+      ]
+    },
+    {
+      "id": "file.scan-completeness",
+      "term": "Scan completeness",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "An indication of whether an inventory could examine everything within its requested bounds.",
+      "details": "Permission-denied paths, entries disappearing during a scan and configured enumeration limits can leave partial results.",
+      "why_it_matters": "Explains why a reported count or total may not cover the entire requested target.",
+      "caution": "Partial results must not be presented as a complete inventory.",
+      "related": [
+        "file.scan-boundary",
+        "file.inventory-snapshot"
+      ],
+      "sources": [
+        "stat2",
+        "open2"
+      ]
+    },
+    {
+      "id": "file.inventory-snapshot",
+      "term": "File inventory snapshot",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A point-in-time record of discovered files and their metadata during a particular inspection.",
+      "details": "Access, Integrity, Usage and Hex maintain independent inventory results; changing the target invalidates the previous snapshots.",
+      "why_it_matters": "Makes the observation time and scope of reported filesystem evidence explicit.",
+      "caution": "A snapshot is not a live guarantee that files retain their recorded identity or contents.",
+      "related": [
+        "file.scan-completeness",
+        "hex.source-identity"
+      ],
+      "sources": [
+        "stat2",
+        "open2"
+      ]
+    },
+    {
+      "id": "file.package-verification",
+      "term": "Package-managed file verification",
+      "category": "Packages & Python",
+      "aliases": [],
+      "summary": "Comparison of a package-owned path with reference information retained by its native package manager.",
+      "details": "Native verification may report changes to package-recorded attributes for the selected path; it differs from computing a standalone checksum.",
+      "why_it_matters": "Provides supporting provenance for Path Inspector Integrity without requiring a full package inventory.",
+      "caution": "A clean package check does not prove software safety, and paths outside the package database may have no reference.",
+      "related": [
+        "packages.package-ownership",
+        "security.sha256"
+      ],
+      "sources": [
+        "rpm",
+        "dpkg"
+      ]
+    },
+    {
+      "id": "file.digest-reference",
+      "term": "Digest versus reference",
+      "category": "Security & SELinux",
+      "aliases": [],
+      "summary": "The distinction between calculating a file checksum and checking it against an independently trusted expected value.",
+      "details": "A SHA-256 digest describes observed bytes; verification requires a suitable reference digest or other authoritative evidence.",
+      "why_it_matters": "Prevents Path Inspector Integrity findings from overstating that a computed hash proves authenticity.",
+      "caution": "A digest alone cannot establish trustworthiness or malware-free status.",
+      "related": [
+        "security.sha256",
+        "file.package-verification"
+      ],
+      "sources": [
+        "nist-sha2",
+        "rpm"
+      ]
+    },
+    {
+      "id": "hex.byte",
+      "term": "Byte",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "An eight-bit unit of binary data that hexadecimal viewers ordinarily display as two hex digits.",
+      "details": "A byte ranges from hexadecimal 00 to FF; its printable representation depends on the chosen interpretation.",
+      "why_it_matters": "The basic unit of Path Inspector’s read-only Hex Content viewer.",
+      "caution": "One byte is not necessarily one text character, especially for multi-byte encodings.",
+      "related": [
+        "hex.hexadecimal",
+        "hex.ascii-column"
+      ],
+      "sources": [
+        "ascii-rfc20"
+      ]
+    },
+    {
+      "id": "hex.hexadecimal",
+      "term": "Hexadecimal representation",
+      "category": "Storage & Filesystems",
+      "aliases": [
+        "hex notation"
+      ],
+      "summary": "Base-16 notation using digits 0–9 and A–F to display numeric values.",
+      "details": "Two hexadecimal digits can represent an eight-bit byte, making this notation convenient for binary-file examination.",
+      "why_it_matters": "Explains the raw-byte column in Path Inspector Hex.",
+      "caution": "Hexadecimal is a display convention; it does not decode a file’s meaning on its own.",
+      "related": [
+        "hex.byte",
+        "hex.byte-offset"
+      ],
+      "sources": [
+        "file1"
+      ]
+    },
+    {
+      "id": "hex.byte-offset",
+      "term": "Byte offset",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "The numerical position of a byte measured from the beginning of a file.",
+      "details": "Offsets typically start at zero; hex viewers show them alongside grouped file bytes to make locations reproducible.",
+      "why_it_matters": "Helps locate format signatures and examine a specific byte range.",
+      "caution": "Offset formatting (hexadecimal or decimal) changes the display, not the location.",
+      "related": [
+        "hex.byte",
+        "hex.signature-offset"
+      ],
+      "sources": [
+        "magic5"
+      ]
+    },
+    {
+      "id": "hex.ascii-column",
+      "term": "ASCII column in a hex viewer",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A side-by-side text-oriented rendering of byte values alongside their hexadecimal values.",
+      "details": "Printable ASCII bytes may appear as characters while non-printable or non-ASCII values may be replaced by placeholders.",
+      "why_it_matters": "Helps recognise readable fragments within binary content.",
+      "caution": "It is not a universal character-decoding view and must not be mistaken for UTF-8 or another full text codec.",
+      "related": [
+        "hex.byte",
+        "hex.ascii-control"
+      ],
+      "sources": [
+        "ascii-rfc20"
+      ]
+    },
+    {
+      "id": "hex.ascii-control",
+      "term": "ASCII control character",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A non-printing ASCII code used for control or formatting rather than an ordinary visible letter.",
+      "details": "Examples include NUL, TAB, LF and CR; the Beespector Byte Library also supplies compact references for selected control codes.",
+      "why_it_matters": "Explains control bytes that appear in Path Inspector’s Hex/ASCII display.",
+      "caution": "The effect of a control value depends on the format or interpreting program; the byte alone is not an instruction to the inspector.",
+      "related": [
+        "hex.ascii-column",
+        "hex.byte"
+      ],
+      "sources": [
+        "ascii-rfc20",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.bytes-per-row",
+      "term": "Bytes per row",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "The number of file bytes displayed on one row of a hexadecimal viewer.",
+      "details": "Path Inspector Hex offers 8, 16 and 32-byte row layouts; changing row width affects only presentation.",
+      "why_it_matters": "Helps align byte groups for visual inspection.",
+      "caution": "Row width does not change the underlying file or the meaning of byte offsets.",
+      "related": [
+        "hex.byte-offset",
+        "hex.byte"
+      ],
+      "sources": [
+        "file1"
+      ]
+    },
+    {
+      "id": "hex.virtualised-view",
+      "term": "Virtualised byte viewing",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "Displaying requested file regions without loading the whole source into an editable document buffer.",
+      "details": "Path Inspector’s Beespector-derived Hex viewer reads file slices lazily from an opened read-only regular-file source.",
+      "why_it_matters": "Makes inspection of large files practical while keeping memory use bounded.",
+      "caution": "Lazy reading does not eliminate I/O errors or guarantee that a source remains unchanged.",
+      "related": [
+        "hex.source-identity",
+        "hex.byte-offset"
+      ],
+      "sources": [
+        "open2",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.source-identity",
+      "term": "File source identity",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "Evidence that an open file source still corresponds to the file inventory record that selected it.",
+      "details": "Path Inspector checks source identity and invalidates Hex content when the selected file becomes stale or changes relative to its snapshot.",
+      "why_it_matters": "Avoids silently presenting bytes as if they belonged to an outdated inventory selection.",
+      "caution": "An unchanged pathname is not proof that the same file object or bytes are still present.",
+      "related": [
+        "file.inventory-snapshot",
+        "storage.inode",
+        "file.device-id"
+      ],
+      "sources": [
+        "stat2",
+        "open2"
+      ]
+    },
+    {
+      "id": "hex.file-signature",
+      "term": "File signature",
+      "category": "Storage & Filesystems",
+      "aliases": [
+        "file magic"
+      ],
+      "summary": "A characteristic byte pattern that can help identify the likely format of a file.",
+      "details": "Signatures can occur at offset zero, a fixed non-zero position, or another documented location; Beespector’s curated knowledge distinguishes useful patterns from ambiguous ones.",
+      "why_it_matters": "Explains Path Inspector Hex Identification results without relying only on filenames.",
+      "caution": "A matched signature is not full format validation, an integrity check or an authenticity guarantee.",
+      "related": [
+        "hex.magic-number",
+        "hex.signature-offset",
+        "hex.ambiguous-signature"
+      ],
+      "sources": [
+        "file1",
+        "magic5",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.magic-number",
+      "term": "Magic number",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A distinctive sequence or field value used as a marker by a binary file format or protocol.",
+      "details": "Many file identification systems compare bytes at known offsets to these markers.",
+      "why_it_matters": "Helps interpret how a likely file format is detected.",
+      "caution": "A short magic value may be shared by multiple formats and can be forged.",
+      "related": [
+        "hex.file-signature",
+        "hex.signature-guard"
+      ],
+      "sources": [
+        "file1",
+        "magic5"
+      ]
+    },
+    {
+      "id": "hex.signature-offset",
+      "term": "Signature offset",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "The file position at which a recognition pattern is expected to occur.",
+      "details": "A signature need not start at byte zero; fixed-offset and alternate-offset patterns must be probed at their documented positions.",
+      "why_it_matters": "Prevents misinterpretation of format-identification checks in Path Inspector Hex.",
+      "caution": "A matching byte sequence at an unrelated position may be meaningless.",
+      "related": [
+        "hex.byte-offset",
+        "hex.file-signature"
+      ],
+      "sources": [
+        "magic5",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.signature-guard",
+      "term": "Signature guard",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "An additional required byte pattern or positional condition used to corroborate a format signature.",
+      "details": "A detector may require a second header field or companion marker before reporting a specific identification.",
+      "why_it_matters": "Reduces false positives for formats with partially shared or short markers.",
+      "caution": "Even a guarded match is only evidence of a likely format, not complete structural validation.",
+      "related": [
+        "hex.file-signature",
+        "hex.ambiguous-signature"
+      ],
+      "sources": [
+        "magic5",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.ambiguous-signature",
+      "term": "Ambiguous file signature",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A byte pattern too short or too widely reused to identify a file type reliably on its own.",
+      "details": "Beespector’s Byte Library can keep such patterns as reference-only entries rather than using them for automatic identification.",
+      "why_it_matters": "Explains why a known pattern may not produce an identification in Path Inspector Hex.",
+      "caution": "An unknown detection result should not be replaced with a guess based on a weak marker.",
+      "related": [
+        "hex.file-signature",
+        "hex.extension-hint"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.extension-hint",
+      "term": "Filename extension hint",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A filename suffix sometimes used as supporting evidence when several formats share a signature.",
+      "details": "Extension-aware refinement can help distinguish file-container families after bounded byte checks.",
+      "why_it_matters": "Explains why an identified subtype can depend on both content and filename context.",
+      "caution": "Extensions are user-controlled and do not prove actual format, integrity or safety.",
+      "related": [
+        "hex.file-signature",
+        "hex.container-subtype"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.likely-format",
+      "term": "Likely file format",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A conservative classification based on file markers and bounded structural evidence.",
+      "details": "Path Inspector Hex reports an identification where supported and can leave a file unclassified if evidence is insufficient.",
+      "why_it_matters": "Separates observed content clues from stronger claims of complete parsing or validation.",
+      "caution": "A recognisable header does not prove that the file body is intact or safe.",
+      "related": [
+        "hex.file-signature",
+        "hex.ambiguous-signature"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.embedded-metadata",
+      "term": "Embedded file metadata",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "Structured descriptive fields stored inside a file’s content rather than as filesystem stat or xattr information.",
+      "details": "Path Inspector’s on-demand Hex Metadata dialog can read bounded fields from supported PNG, JPEG, GIF, ELF, PE, SQLite, RIFF/WAV, PDF and ZIP-family formats.",
+      "why_it_matters": "Distinguishes file-format metadata from owner, permissions, timestamps and other filesystem properties.",
+      "caution": "Fields may be absent, malformed or truncated; embedded metadata is not inherently trustworthy.",
+      "related": [
+        "hex.bounded-parser",
+        "file.extended-attribute",
+        "hex.likely-format"
+      ],
+      "sources": [
+        "png-spec",
+        "sqlite-format",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.bounded-parser",
+      "term": "Bounded file-format parsing",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "Reading only controlled portions or numbers of records from a potentially large or untrusted file.",
+      "details": "Path Inspector uses read-only bounded identification and format-specific metadata readers rather than unrestricted content extraction.",
+      "why_it_matters": "Controls the cost and exposure of inspection for large or malformed files.",
+      "caution": "A bounded reader may omit information outside its limits and does not perform full validation.",
+      "related": [
+        "hex.embedded-metadata",
+        "hex.virtualised-view"
+      ],
+      "sources": [
+        "python-zipfile",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.zip-container",
+      "term": "ZIP container",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "An archive format storing file entries together with central-directory metadata.",
+      "details": "Many applications use ZIP-family packaging, including formats that distinguish themselves by contained member names.",
+      "why_it_matters": "Explains how Path Inspector can inspect archive metadata without extracting the archive.",
+      "caution": "ZIP data can be malformed, encrypted or incomplete; a ZIP header match alone does not validate the archive.",
+      "related": [
+        "hex.zip-central-directory",
+        "hex.container-subtype"
+      ],
+      "sources": [
+        "python-zipfile",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.zip-central-directory",
+      "term": "ZIP central directory",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "The directory-like metadata structure that indexes entries of a ZIP archive.",
+      "details": "Reading the central directory can reveal file names, sizes and selected archive properties without decompressing member contents.",
+      "why_it_matters": "Supports Path Inspector’s bounded ZIP-family embedded-metadata inspection.",
+      "caution": "Limits and unusual archive layouts can prevent a complete listing; inspecting metadata is not archive extraction.",
+      "related": [
+        "hex.zip-container",
+        "hex.bounded-parser"
+      ],
+      "sources": [
+        "python-zipfile"
+      ]
+    },
+    {
+      "id": "hex.container-subtype",
+      "term": "Container subtype hint",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A tentative subtype label inferred from clues inside a generic container format.",
+      "details": "A ZIP-family file may carry recognised member names associated with a document or application package format.",
+      "why_it_matters": "Explains how Path Inspector can provide extra context beyond a generic ZIP identification.",
+      "caution": "Member names and extensions are hints, not proof that the full subtype structure is valid.",
+      "related": [
+        "hex.zip-container",
+        "hex.extension-hint"
+      ],
+      "sources": [
+        "python-zipfile",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.png-chunk",
+      "term": "PNG chunk",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A typed, length-delimited structure inside a Portable Network Graphics file.",
+      "details": "PNG begins with a signature and then stores content and metadata in a sequence of chunks.",
+      "why_it_matters": "Provides context for PNG fields in Path Inspector Hex embedded metadata.",
+      "caution": "A PNG signature or chunk name by itself does not prove the image data is well formed.",
+      "related": [
+        "hex.file-signature",
+        "hex.embedded-metadata"
+      ],
+      "sources": [
+        "png-spec"
+      ]
+    },
+    {
+      "id": "hex.sqlite-header",
+      "term": "SQLite database header",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "The initial structured header of a standard SQLite database file.",
+      "details": "Its signature and metadata fields can provide database format information without opening it for database writes.",
+      "why_it_matters": "Explains SQLite identification and header fields in Hex Metadata.",
+      "caution": "A matching header does not establish that all database pages are valid.",
+      "related": [
+        "hex.file-signature",
+        "hex.embedded-metadata"
+      ],
+      "sources": [
+        "sqlite-format"
+      ]
+    },
+    {
+      "id": "hex.riff-chunk",
+      "term": "RIFF chunk",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A tagged and size-delimited data section in the RIFF container family, including WAVE audio.",
+      "details": "RIFF uses chunk identifiers to organise information; the header and known chunks offer limited metadata clues.",
+      "why_it_matters": "Explains RIFF/WAV format labels exposed by bounded metadata parsing.",
+      "caution": "Unknown or malformed chunks can prevent complete identification and should not be guessed.",
+      "related": [
+        "hex.file-signature",
+        "hex.embedded-metadata"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.pe-header",
+      "term": "PE executable header",
+      "category": "Packages & Python",
+      "aliases": [],
+      "summary": "The structured header used by Windows Portable Executable files.",
+      "details": "PE files commonly include an MS-DOS-compatible prefix and a later PE header at a referenced offset.",
+      "why_it_matters": "Explains how Path Inspector may identify PE content despite being a Linux inspection application.",
+      "caution": "Identifying a PE header does not execute the file, establish its safety or authenticate its publisher.",
+      "related": [
+        "hex.file-signature",
+        "binary.elf",
+        "hex.signature-offset"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "hex.unidentified-file",
+      "term": "Unidentified file format",
+      "category": "Storage & Filesystems",
+      "aliases": [],
+      "summary": "A valid inspection outcome when a file’s bytes do not provide sufficient evidence for a known format.",
+      "details": "A hex viewer can still display the raw bytes and filesystem information even when automatic identification is unavailable.",
+      "why_it_matters": "Keeps Path Inspector useful for arbitrary files rather than requiring every file to match a catalogue.",
+      "caution": "Unknown does not mean corrupted, unsafe or empty.",
+      "related": [
+        "hex.likely-format",
+        "hex.virtualised-view"
+      ],
+      "sources": [
+        "file1",
+        "beespector-byte-library"
       ]
     }
   ]

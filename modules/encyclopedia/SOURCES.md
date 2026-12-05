@@ -1,6 +1,6 @@
 # Encyclopedia Sources
 
-The 0.0.14 knowledge base uses **162** source records. Links are supplied for reference; the Encyclopedia itself remains offline.
+The 0.0.15 knowledge base uses **170** source records. Links are supplied for reference; the Encyclopedia itself remains offline.
 
 - **The /proc Filesystem — Linux kernel documentation** — Linux kernel documentation — https://docs.kernel.org/filesystems/proc.html
 - **PSI — Pressure Stall Information** — Linux kernel documentation — https://docs.kernel.org/accounting/psi.html
@@ -167,3 +167,12 @@ The 0.0.14 knowledge base uses **162** source records. Links are supplied for re
 - **Domain XML format** — libvirt project — https://libvirt.org/formatdomain.html
 - **Snapshot XML format** — libvirt project — https://libvirt.org/formatsnapshot.html
 - **systemd-detect-virt — detect virtualised environments** — systemd project — https://www.freedesktop.org/software/systemd/man/latest/systemd-detect-virt.html
+
+- **file(1) — determine file type** — Linux man-pages / file project — https://man7.org/linux/man-pages/man1/file.1.html
+- **magic(5) — file signature pattern format** — file project / Arch manual pages — https://man.archlinux.org/man/core/file/magic.5.en
+- **RFC 20 — ASCII format for Network Interchange** — IETF — https://datatracker.ietf.org/doc/html/rfc20
+- **Portable Network Graphics (PNG) Specification (Third Edition)** — W3C — https://www.w3.org/TR/png/
+- **SQLite Database File Format** — SQLite project — https://www.sqlite.org/fileformat.html
+- **zipfile — Work with ZIP archives** — Python documentation — https://docs.python.org/3/library/zipfile.html
+- **Beespector — File Signature Knowledge Reference** — Beespector project — https://github.com/brunonlinespace/beespector/blob/main/beespector/docs/FILE_SIGNATURE_REFERENCE.md
+- **open(2) — open and possibly create a file** — Linux man-pages — https://man7.org/linux/man-pages/man2/open.2.html

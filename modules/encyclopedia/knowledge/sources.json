@@ -810,6 +810,46 @@
       "title": "systemd-detect-virt — detect virtualised environments",
       "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-detect-virt.html",
       "publisher": "systemd project"
+    },
+    "file1": {
+      "title": "file(1) — determine file type",
+      "url": "https://man7.org/linux/man-pages/man1/file.1.html",
+      "publisher": "Linux man-pages / file project"
+    },
+    "magic5": {
+      "title": "magic(5) — file signature pattern format",
+      "url": "https://man.archlinux.org/man/core/file/magic.5.en",
+      "publisher": "file project / Arch manual pages"
+    },
+    "ascii-rfc20": {
+      "title": "RFC 20 — ASCII format for Network Interchange",
+      "url": "https://datatracker.ietf.org/doc/html/rfc20",
+      "publisher": "IETF"
+    },
+    "png-spec": {
+      "title": "Portable Network Graphics (PNG) Specification (Third Edition)",
+      "url": "https://www.w3.org/TR/png/",
+      "publisher": "W3C"
+    },
+    "sqlite-format": {
+      "title": "SQLite Database File Format",
+      "url": "https://www.sqlite.org/fileformat.html",
+      "publisher": "SQLite project"
+    },
+    "python-zipfile": {
+      "title": "zipfile — Work with ZIP archives",
+      "url": "https://docs.python.org/3/library/zipfile.html",
+      "publisher": "Python documentation"
+    },
+    "beespector-byte-library": {
+      "title": "Beespector — File Signature Knowledge Reference",
+      "url": "https://github.com/brunonlinespace/beespector/blob/main/beespector/docs/FILE_SIGNATURE_REFERENCE.md",
+      "publisher": "Beespector project"
+    },
+    "open2": {
+      "title": "open(2) — open and possibly create a file",
+      "url": "https://man7.org/linux/man-pages/man2/open.2.html",
+      "publisher": "Linux man-pages"
     }
   }
 }

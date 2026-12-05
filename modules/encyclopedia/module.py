@@ -397,6 +397,20 @@ CONTEXT_TERMS["virtualisation-inspector"] = [
 ]
 
 
+# 0.0.15: Path Inspector 0.1.6 context, including its Beespector-derived Hex view.
+_extend_context("path-inspector", [
+    "file.parent-traversal", "file.scan-boundary", "file.scan-completeness", "file.inventory-snapshot",
+    "file.package-verification", "file.digest-reference", "hex.byte", "hex.hexadecimal",
+    "hex.byte-offset", "hex.ascii-column", "hex.ascii-control", "hex.bytes-per-row",
+    "hex.virtualised-view", "hex.source-identity", "hex.file-signature", "hex.magic-number",
+    "hex.signature-offset", "hex.signature-guard", "hex.ambiguous-signature", "hex.extension-hint",
+    "hex.likely-format", "hex.embedded-metadata", "hex.bounded-parser", "hex.zip-container",
+    "hex.zip-central-directory", "hex.container-subtype", "hex.png-chunk", "hex.sqlite-header",
+    "hex.riff-chunk", "hex.pe-header", "hex.unidentified-file",
+])
+
+
+
 class KnowledgeBase:
     def __init__(self, root):
         self.root = Path(root)

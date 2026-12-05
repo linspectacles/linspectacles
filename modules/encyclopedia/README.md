@@ -1,4 +1,4 @@
-# Encyclopedia & What's This? 0.0.14
+# Encyclopedia & What's This? 0.0.15
 
 An optional, offline reference and contextual-help module for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1).
 
@@ -6,10 +6,12 @@ An optional, offline reference and contextual-help module for [LinSpectacles Hub
 
 - Adds a discreet Dashboard search card for opening the full **Encyclopedia**.
 - Provides contextual **What's This?** help (`Shift+F1`; surfaced by the Hub contextual action on Hub 0.2.0).
-- Ships **665 offline, source-linked Linux definitions** across **10 categories**.
+- Ships **696 offline, source-linked Linux definitions** across **10 categories**.
 - Preserves all **628 definitions** and **152 source records** from 0.0.8, then adds **8 Crypto Registry definitions** and **2 Linux kernel Crypto API source records**.
 - Adds **29 Virtualisation Inspector definitions** and contextual What's This? coverage for the four applet views, including KVM host signals, local libvirt/QEMU connections, VM configuration/devices/snapshots and current guest detection.
 - Adds contextual What's This? coverage for **Filesystem Details** by reusing existing deep-filesystem terms rather than duplicating them.
+- Adds **31 Path Inspector 0.1.6 definitions** and contextual What's This? coverage for its Hex view, selected-target scan boundaries and source identity; the relevant file-signature concepts are informed by Beespector 0.1.3's Byte Library without copying its 259-signature catalogue.
+- Adds **8 source records** for file identification, ASCII, bounded file formats and Beespector's documented detection policy; current total **696 definitions / 170 sources / 10 categories**.
 - Reassigns only the file/folder SELinux context chooser terminology from **SELinux Inspector** to **Path Inspector**; broader SELinux coverage remains unchanged.
 
 ## Trust and privacy
@@ -35,6 +37,13 @@ Source: [https://github.com/linspectacles/linspectacles-modules](https://github.
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.15 — Path Inspector 0.1.6 and Beespector-informed Hex knowledge
+
+- Adds **31 source-linked terms** covering Path Inspector’s Hex/ASCII viewer, file signatures and offset-based identification, ambiguity/guards, bounded embedded metadata and ZIP-family structure, as well as scan completeness and file-source identity.
+- Reuses the existing `path-inspector` contextual map and appends these 31 terms without changing other applet contexts.
+- Adds **8 source records**, including Beespector's curated signature-detection reference and external format/ASCII references.
+- Preserves the **665 previous definitions / 162 sources**, every previous mapping, and all UI, packaging and module activation behaviour.
 
 ### 0.0.14 — Virtualisation Inspector knowledge and contextual help
 
