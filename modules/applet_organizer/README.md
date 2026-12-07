@@ -1,4 +1,4 @@
-# Applet Organizer 0.1.9
+# Applet Organizer 0.2.0
 
 Applet Organizer is an optional, offline **Module API v7** extension for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub). It organizes discovered applets without managing installations or scanning Linux itself.
 
@@ -16,6 +16,16 @@ Applet Organizer is an optional, offline **Module API v7** extension for [LinSpe
 
 **Compatibility:** Module API 7. Hub **0.2.2** provides Module API 8 with compatibility for earlier APIs; this does not require changing Organizer's declared API. The existing release history records Hub 0.0.9 as the minimum when API 7 was introduced.
 
+## Screenshots
+
+**Before Applet Organizer**
+
+![Before Applet Organizer](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-before-applet-organizer.png)
+
+**After enabling Applet Organizer**
+
+![After enabling Applet Organizer](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/hub/linspectacles-hub.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -29,6 +39,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.2.0 — Screenshot documentation
+
+- Add the approved module screenshot documentation using central repository image URLs. No module runtime, API or RPM-builder changes.
 
 ### 0.1.9 — Repository maintenance
 

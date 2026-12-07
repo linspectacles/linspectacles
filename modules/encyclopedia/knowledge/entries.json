@@ -3,7 +3,7 @@
   "title": "LinSpectacles Encyclopedia",
   "version": "0.0.16",
   "reviewed": "2026-12-07",
-  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware. Current LinSpectacles coverage includes the established inspector family plus TTY/PTY, XDG Desktop Portal, TPM/measured-boot, Linux input-device, desktop-entry/MIME integration, CPU microcode and Device Tree terminology, and Kernel Crypto API registry terminology. This revision also covers read-only KVM/libvirt/QEMU host, local domain, snapshot and current guest-environment terminology. Path Inspector 0.1.6 coverage now includes Hex/ASCII viewing, conservative byte-signature identification, source identity, bounded embedded metadata, and selected-target scan/completeness concepts, informed by the Beespector Byte Library without duplicating its catalogue. Documentation coverage now distinguishes manual-page references from local GNU Info manuals; Info Explorer 0.0.3 and Manpage Explorer 0.1.9 behaviour is grounded in their supplied applet sources. Audio Inspector 0.1.1, Config Inspector 0.0.5, Network State 0.0.10 and Udev Inspector 0.0.6 terminology reflects the supplied source and upstream Linux references; these documentation additions do not execute applet inspections.",
+  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware.",
   "categories": [
     "Linux Basics & Identity",
     "Kernel & Modules",

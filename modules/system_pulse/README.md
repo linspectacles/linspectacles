@@ -1,4 +1,4 @@
-# System Pulse 0.1.1
+# System Pulse 0.1.2
 
 Optional live Dashboard summary for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1). It never appears in the sidebar or scans another inspector applet.
 
@@ -16,6 +16,12 @@ It reports a compact live summary of:
 Sampling runs only while the LinSpectacles Dashboard is selected and stops when the user opens an applet.
 The module is read-only, requires no privileges, makes no network requests, and launches no subprocesses.
 
+## Screenshots
+
+**System Pulse on the Dashboard**
+
+![System Pulse on the Dashboard](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-system-pulse.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -29,6 +35,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.1.2 — Screenshot documentation
+
+- Add the approved module screenshot documentation using central repository image URLs. No module runtime, API or RPM-builder changes.
 
 ### 0.1.1 — Repository maintenance
 

@@ -1,4 +1,4 @@
-# Boot Environment 0.0.7
+# Boot Environment 0.0.8
 
 Optional, read-only Dashboard context for the **currently running boot** in [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub).
 
@@ -28,6 +28,12 @@ Collection is intentionally lightweight and refreshes when the LinSpectacles Das
 - `/sys/firmware/efi/efivars/SecureBoot-*`
 - `bootctl status --no-pager` (Current Boot Loader → Product only)
 
+## Screenshots
+
+**Boot Environment on the Dashboard**
+
+![Boot Environment on the Dashboard](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-boot-environment.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -41,6 +47,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.8 — Screenshot documentation
+
+- Add the approved module screenshot documentation using central repository image URLs. No module runtime, API or RPM-builder changes.
 
 ### 0.0.7 — Repository maintenance
 

@@ -546,7 +546,7 @@ class EncyclopediaDialog(QDialog):
         font = self.heading.font(); font.setBold(True); font.setPointSize(max(font.pointSize(), 11)); self.heading.setFont(font)
         root.addWidget(self.heading)
 
-        scope = QLabel(f"{len(kb.entries)} source-linked Linux terms · reviewed {kb.reviewed}. " + kb.scope_note)
+        scope = QLabel(f"{len(kb.entries)} source-linked Linux terms · Offline-only reference")
         scope.setWordWrap(True)
         scope.setStyleSheet("color:#b8b8b8;")
         root.addWidget(scope)

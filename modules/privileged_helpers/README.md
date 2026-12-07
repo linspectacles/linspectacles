@@ -1,6 +1,6 @@
 # Privileged Helpers — LinSpectacles Hub Module
 
-Version **0.1.0** · Module API **v4** · GPLv3-or-later
+Version **0.1.1** · Module API **v4** · GPLv3-or-later
 
 Privileged Helpers is an optional Hub-level manager for applet-declared **Privileged Helper Contract v1** metadata.
 
@@ -29,6 +29,16 @@ The module uses fixed `pkexec + install` and `pkexec + rm` operations. It has no
 
 The SHA-256 check proves package consistency with the applet declaration; it is **not** presented as cryptographic publisher authentication for third-party applets.
 
+## Screenshots
+
+**Privileged Helpers configuration**
+
+![Privileged Helpers configuration](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-privileged-helpers.png)
+
+**Resource Monitor helper details (illustrative preview)**
+
+![Resource Monitor helper details (illustrative preview)](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-privileged-helpers-example.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -42,6 +52,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.1.1 — Screenshot documentation
+
+- Add the approved module screenshot documentation using central repository image URLs. No module runtime, API or RPM-builder changes.
 
 ### 0.1.0 — Repository maintenance
 

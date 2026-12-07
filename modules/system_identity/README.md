@@ -1,4 +1,4 @@
-# System Identity 0.0.7
+# System Identity 0.0.8
 
 Optional, read-only Dashboard identity card for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1).
 
@@ -13,6 +13,12 @@ The card preserves LinSpectacles's existing System Identity visual layout while 
 
 The module is read-only, unprivileged, has no network access, runs no background daemon, and refreshes when the Dashboard becomes active.
 
+## Screenshots
+
+**System Identity on the Dashboard**
+
+![System Identity on the Dashboard](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-system-identity.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -26,6 +32,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.8 — Screenshot documentation
+
+- Add the approved module screenshot documentation using central repository image URLs. No module runtime, API or RPM-builder changes.
 
 ### 0.0.7 — Repository maintenance
 

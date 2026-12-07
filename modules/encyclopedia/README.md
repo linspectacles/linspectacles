@@ -1,4 +1,4 @@
-# Encyclopedia & What's This? 0.1.8
+# Encyclopedia & What's This? 0.1.9
 
 An optional, offline reference and contextual-help module for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1).
 
@@ -25,6 +25,16 @@ The wording is deliberately conservative: availability varies by kernel configur
 
 See `knowledge/sources.json` and `SOURCES.md`. Entries carry source IDs that resolve to those records.
 
+## Screenshots
+
+**Encyclopedia Dashboard widget**
+
+![Encyclopedia Dashboard widget](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-encyclopedia-dashboard.png)
+
+**Encyclopedia dialog (illustrative preview)**
+
+![Encyclopedia dialog (illustrative preview)](https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/modules/linspectacles-encyclopedia.png)
+
 ## Installation
 
 - **Portable ZIP:** download this module's release ZIP, then in LinSpectacles Hub open **Configuration → Modules → Add Module...**, select the ZIP, and enable the module. The GitHub repository source ZIP is not an individual module release ZIP.
@@ -38,6 +48,11 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.1.9 — Documentation and introduction correction
+
+- Replace the cumulative development-history introduction with a dynamic term count and “Offline-only reference”; reduce the knowledge scope note to its general disclaimer. Preserve all 774 definitions, categories, source records, contextual help mappings and existing theming.
+- Add the approved Dashboard and illustrative dialog screenshots. Knowledge review version and historical QA record remain 0.0.16; no new knowledge review claimed.
 
 ### 0.1.8 — Repository maintenance
 
