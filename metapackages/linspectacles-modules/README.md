@@ -2,7 +2,7 @@
 
 `linspectacles-modules` is the optional RPM metapackage for installing all six official [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) Modules together.
 
-Current metapackage release: **0.0.4**
+Current metapackage release: **0.0.5**
 
 The metapackage contains no module implementation or runtime executable. It recommends the following individually versioned packages:
 

@@ -2,7 +2,7 @@
 
 This directory contains the Fedora/RPM packaging source for the dependency-only **`linspectacles`** metapackage.
 
-Current metapackage release: **0.0.5**
+Current metapackage release: **0.0.6**
 
 Canonical source repository: <https://github.com/linspectacles/linspectacles>
 
@@ -33,14 +33,14 @@ This creates:
 
 ```text
 linspectacles/packaging/rpm/dist-rpm/
-├── linspectacles-0.0.4.tar.gz
+├── linspectacles-0.0.6.tar.gz
 └── linspectacles.spec
 ```
 
 The source tarball contains only the documentation and license payload needed by this dependency-only RPM:
 
 ```text
-linspectacles-0.0.4/
+linspectacles-0.0.6/
 ├── LICENSE
 └── README.md
 ```

@@ -1,4 +1,4 @@
-# Boot Environment 0.0.6
+# Boot Environment 0.0.7
 
 Optional, read-only Dashboard context for the **currently running boot** in [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub).
 
@@ -41,6 +41,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.7 — Repository maintenance
+
+- Adopt single-digit version components in the screenshot-completion repository update. No functional, API, knowledge, catalogue or RPM-builder changes.
 
 ### 0.0.6 — Repository consolidation
 

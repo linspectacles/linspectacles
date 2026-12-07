@@ -2,7 +2,7 @@
 
 `linspectacles-full` is the dependency-only RPM metapackage for installing the complete LinSpectacles environment: the Hub and recommended Hub Modules through `linspectacles`, plus the complete official applet collection through `linspectacles-applets`.
 
-Current metapackage release: **0.0.2**
+Current metapackage release: **0.0.3**
 
 Repository: <https://github.com/linspectacles/linspectacles>
 

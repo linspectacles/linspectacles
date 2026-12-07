@@ -1,6 +1,6 @@
 # Privileged Helpers — LinSpectacles Hub Module
 
-Version **0.0.9** · Module API **v4** · GPLv3-or-later
+Version **0.1.0** · Module API **v4** · GPLv3-or-later
 
 Privileged Helpers is an optional Hub-level manager for applet-declared **Privileged Helper Contract v1** metadata.
 
@@ -42,6 +42,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.1.0 — Repository maintenance
+
+- Adopt single-digit version components in the screenshot-completion repository update. No functional, API, knowledge, catalogue or RPM-builder changes.
 
 ### 0.0.9 — Repository consolidation
 

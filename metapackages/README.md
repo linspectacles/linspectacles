@@ -6,10 +6,10 @@ The four packages remain independently versioned. They express installation rela
 
 | Metapackage | Composition | Source version |
 | --- | --- | --- |
-| [`linspectacles`](linspectacles/) | Recommends Hub and module metapackage | 0.0.5 |
-| [`linspectacles-applets`](linspectacles-applets/) | Recommends all 50 official applets | 0.0.3 |
-| [`linspectacles-modules`](linspectacles-modules/) | Recommends all six official Hub Modules | 0.0.4 |
-| [`linspectacles-full`](linspectacles-full/) | Requires core and applet metapackages | 0.0.2 |
+| [`linspectacles`](linspectacles/) | Recommends Hub and module metapackage | 0.0.6 |
+| [`linspectacles-applets`](linspectacles-applets/) | Recommends all 50 official applets | 0.0.4 |
+| [`linspectacles-modules`](linspectacles-modules/) | Recommends all six official Hub Modules | 0.0.5 |
+| [`linspectacles-full`](linspectacles-full/) | Requires core and applet metapackages | 0.0.3 |
 
 ```text
 linspectacles-full

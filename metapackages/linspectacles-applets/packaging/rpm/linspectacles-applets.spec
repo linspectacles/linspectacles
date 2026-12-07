@@ -1,5 +1,5 @@
 Name:           linspectacles-applets
-Version:        0.0.3
+Version:        0.0.4
 Release:        1%{?dist}
 Summary:        Official LinSpectacles applet collection metapackage
 License:        GPL-3.0-or-later
@@ -87,6 +87,10 @@ linspectacles-modules.
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 brunonlinespace - 0.0.4-1
+- Repository maintenance release accompanying screenshot completion.
+- Preserve dependency contract and package payload.
+
 * Mon Dec 07 2026 brunonlinespace - 0.0.3-1
 - Move packaging source into the consolidated LinSpectacles repository.
 - Preserve existing dependency policy and runtime payload boundaries.

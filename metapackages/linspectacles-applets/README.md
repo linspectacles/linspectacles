@@ -2,7 +2,7 @@
 
 `linspectacles-applets` is the optional dependency-only RPM metapackage for installing the complete official LinSpectacles applet collection.
 
-Current metapackage release: **0.0.3**
+Current metapackage release: **0.0.4**
 
 Repository: <https://github.com/linspectacles/linspectacles>
 

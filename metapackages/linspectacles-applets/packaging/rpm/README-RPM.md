@@ -2,7 +2,7 @@
 
 This directory contains the Fedora/RPM packaging source for the dependency-only **`linspectacles-applets`** metapackage.
 
-Current metapackage release: **0.0.3**
+Current metapackage release: **0.0.4**
 
 It contains **no applet implementation source**. Its purpose is to install all 50 official LinSpectacles applet RPMs together while preserving independent applet versions, upgrades and removal.
 

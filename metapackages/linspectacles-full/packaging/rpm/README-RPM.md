@@ -2,7 +2,7 @@
 
 This directory contains the Fedora/RPM packaging source for the dependency-only **`linspectacles-full`** metapackage.
 
-Current metapackage release: **0.0.2**
+Current metapackage release: **0.0.3**
 
 It contains no LinSpectacles runtime payload. Its only purpose is to compose the two sibling metapackages:
 

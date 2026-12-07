@@ -1,5 +1,5 @@
 Name:           linspectacles-full
-Version:        0.0.2
+Version:        0.0.3
 Release:        1%{?dist}
 Summary:        Complete LinSpectacles installation metapackage
 License:        GPL-3.0-or-later
@@ -36,6 +36,10 @@ does not duplicate those dependency lists and contains no runtime payload.
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 brunonlinespace - 0.0.3-1
+- Repository maintenance release accompanying screenshot completion.
+- Preserve dependency contract and package payload.
+
 * Mon Dec 07 2026 brunonlinespace - 0.0.2-1
 - Move packaging source into the consolidated LinSpectacles repository.
 - Preserve existing dependency policy and runtime payload boundaries.

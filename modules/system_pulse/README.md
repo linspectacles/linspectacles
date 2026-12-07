@@ -1,4 +1,4 @@
-# System Pulse 0.0.10
+# System Pulse 0.1.1
 
 Optional live Dashboard summary for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1). It never appears in the sidebar or scans another inspector applet.
 
@@ -29,6 +29,10 @@ Source: [https://github.com/linspectacles/linspectacles](https://github.com/lins
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.1.1 — Repository maintenance
+
+- Adopt single-digit version components in the screenshot-completion repository update. No functional, API, knowledge, catalogue or RPM-builder changes.
 
 ### 0.0.10 — Repository consolidation
 

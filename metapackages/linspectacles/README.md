@@ -4,7 +4,7 @@
 
 **Convenience RPM metapackage for installing [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) together with the official [LinSpectacles Hub Modules](https://github.com/linspectacles/linspectacles).**
 
-Current metapackage release: **0.0.5**
+Current metapackage release: **0.0.6**
 
 Source repository: <https://github.com/linspectacles/linspectacles>
 

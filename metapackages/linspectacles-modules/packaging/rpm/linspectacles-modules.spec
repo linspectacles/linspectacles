@@ -1,5 +1,5 @@
 Name:           linspectacles-modules
-Version:        0.0.4
+Version:        0.0.5
 Release:        1%{?dist}
 Summary:        Official LinSpectacles Hub Modules metapackage
 License:        GPL-3.0-or-later
@@ -39,6 +39,10 @@ It provides only dependency composition plus its own documentation and license.
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 brunonlinespace - 0.0.5-1
+- Repository maintenance release accompanying screenshot completion.
+- Preserve dependency contract and package payload.
+
 * Mon Dec 07 2026 brunonlinespace - 0.0.4-1
 - Move packaging source into the consolidated LinSpectacles repository.
 - Preserve existing dependency policy and runtime payload boundaries.

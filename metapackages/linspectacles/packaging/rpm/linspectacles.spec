@@ -1,5 +1,5 @@
 Name:           linspectacles
-Version:        0.0.5
+Version:        0.0.6
 Release:        1%{?dist}
 Summary:        LinSpectacles core workbench metapackage
 License:        GPL-3.0-or-later
@@ -36,6 +36,10 @@ independently while the composition metapackage remains installed.
 %doc README.md
 
 %changelog
+* Mon Dec 07 2026 brunonlinespace - 0.0.6-1
+- Repository maintenance release accompanying screenshot completion.
+- Preserve dependency contract and package payload.
+
 * Mon Dec 07 2026 brunonlinespace - 0.0.5-1
 - Move packaging source into the consolidated LinSpectacles repository.
 - Preserve existing dependency policy and runtime payload boundaries.
