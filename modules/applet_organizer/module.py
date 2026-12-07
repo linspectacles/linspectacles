@@ -28,6 +28,8 @@ APPLET_CATALOG = {
     "input-devices": ("Input Devices", "Hardware", ["input", "devices", "evdev", "capabilities", "hardware"]),
     "power-thermal-inspector": ("Power and Thermal Inspector", "Hardware", ["power", "thermal", "cooling", "cpufreq", "power supply"]),
 
+    "audio-inspector": ("Audio Inspector", "Hardware", ["audio", "alsa", "pcm", "midi", "pipewire", "pulseaudio", "sound", "sinks", "sources", "streams"]),
+
     # Platform firmware inspection.
     "firmware-inspector": ("Firmware Inspector", "Firmware", ["firmware", "uefi", "dmi", "smbios", "acpi", "efi", "fwupd"]),
     "tpm-inspector": ("TPM Inspector", "Firmware", ["tpm", "pcr", "measured boot", "firmware"]),
@@ -52,9 +54,13 @@ APPLET_CATALOG = {
     "selinux-inspector": ("SELinux Inspector", "Kernel", ["selinux", "lsm", "security", "contexts", "policy"]),
     "timekeeping-inspector": ("Timekeeping Inspector", "Kernel", ["time", "clocks", "clocksource", "rtc", "synchronization"]),
 
+    "network-state": ("Network State", "Kernel", ["network", "interfaces", "ip", "routes", "routing rules", "neighbours", "rtnetlink", "topology"]),
+
     # Init/service-manager layer.
     "journal-inspector": ("Journal Inspector", "Init", ["journal", "journald", "logs", "systemd"]),
     "systemd-inspector": ("Systemd Inspector", "Init", ["systemd", "services", "units", "init"]),
+
+    "udev-inspector": ("Udev Inspector", "Userland", ["udev", "devices", "properties", "rules", "hwdb", "symlinks", "events"]),
 
     # General userland services and runtime state.
     "autostart-inspector": ("Autostart Inspector", "Userland", ["autostart", "startup", "systemd user", "xdg", "cron"]),
@@ -64,7 +70,12 @@ APPLET_CATALOG = {
     "login-inspector": ("Login Inspector", "Userland", ["login", "sessions", "users", "seats", "logind"]),
     "resolver-inspector": ("Resolver Inspector", "Userland", ["dns", "resolver", "resolved", "nss", "name resolution"]),
     "virtualisation-inspector": ("Virtualisation Inspector", "Userland", ["virtualisation", "virtualization", "kvm", "libvirt", "qemu", "virtual machines", "vm", "guest", "hypervisor"]),
+    "config-inspector": ("Config Inspector", "Multi-Layer", ["configuration", "config", "xdg", "etc", "dotfiles", "formats", "contents", "provenance"]),
     "problem-finder": ("Problem Finder", "Multi-Layer", ["problems", "diagnostics", "health", "checks"]),
+
+    # Local Linux documentation explorers.
+    "info-explorer": ("Info Explorer", "Documentation", ["info", "gnu info", "texinfo", "manuals", "nodes", "documentation"]),
+    "manpage-explorer": ("Manpage Explorer", "Documentation", ["manpages", "manual pages", "man", "sections", "documentation"]),
 
     # Display server/session stack.
     "display-server": ("Display Server", "Display Server", ["display", "wayland", "x11", "xwayland", "outputs", "modes", "protocols"]),
@@ -104,6 +115,7 @@ DEFAULT_GROUP_ORDER = [
     "Desktop Environment",
     "Applications",
     "Multi-Layer",
+    "Documentation",
     "Unsorted",
 ]
 
@@ -391,7 +403,12 @@ class OrganizerModule:
         for value in DEFAULT_GROUP_ORDER:
             if value not in order:
                 if value == "Multi-Layer" and "Unsorted" in order:
-                    # Add the new built-in layer without reordering a saved layout.
+                    # Preserve existing saved layer ordering when introducing a built-in layer.
+                    order.insert(order.index("Unsorted"), value)
+                elif value == "Documentation" and "Multi-Layer" in order:
+                    # Add Documentation after Multi-Layer even with an older saved layout.
+                    order.insert(order.index("Multi-Layer") + 1, value)
+                elif value == "Documentation" and "Unsorted" in order:
                     order.insert(order.index("Unsorted"), value)
                 else:
                     order.append(value)

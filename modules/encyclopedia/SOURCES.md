@@ -1,6 +1,6 @@
 # Encyclopedia Sources
 
-The 0.0.15 knowledge base uses **170** source records. Links are supplied for reference; the Encyclopedia itself remains offline.
+The 0.0.16 knowledge base uses **192** source records. Links are supplied for reference; the Encyclopedia itself remains offline.
 
 - **The /proc Filesystem — Linux kernel documentation** — Linux kernel documentation — https://docs.kernel.org/filesystems/proc.html
 - **PSI — Pressure Stall Information** — Linux kernel documentation — https://docs.kernel.org/accounting/psi.html
@@ -176,3 +176,28 @@ The 0.0.15 knowledge base uses **170** source records. Links are supplied for re
 - **zipfile — Work with ZIP archives** — Python documentation — https://docs.python.org/3/library/zipfile.html
 - **Beespector — File Signature Knowledge Reference** — Beespector project — https://github.com/brunonlinespace/beespector/blob/main/beespector/docs/FILE_SIGNATURE_REFERENCE.md
 - **open(2) — open and possibly create a file** — Linux man-pages — https://man7.org/linux/man-pages/man2/open.2.html
+- **man(1) — an interface to the system reference manuals** — man-db / Linux manual pages — https://man7.org/linux/man-pages/man1/man.1.html
+- **man-pages(7) — Linux manual page writing conventions** — Linux man-pages — https://man7.org/linux/man-pages/man7/man-pages.7.html
+- **apropos(1) — search manual page names and descriptions** — man-db / Linux manual pages — https://man7.org/linux/man-pages/man1/apropos.1.html
+- **whatis(1) — display manual page descriptions** — man-db / Linux manual pages — https://man7.org/linux/man-pages/man1/whatis.1.html
+- **mandb(8) — create or update the manual page index** — man-db / Linux manual pages — https://man7.org/linux/man-pages/man8/mandb.8.html
+- **GNU Texinfo — Info Format Specification** — GNU Texinfo — https://www.gnu.org/software/texinfo/manual/texinfo/html_node/Info-Format-Specification.html
+- **GNU Info — Stand-alone Info manual** — GNU Texinfo — https://www.gnu.org/software/texinfo/manual/info-stnd/
+
+## Additional sources for six new applets
+
+- **Proc Files of ALSA Drivers — Linux kernel documentation** — Linux kernel documentation — https://docs.kernel.org/sound/designs/procfile.html
+- **ALSA driver configuration — Linux kernel documentation** — Linux kernel documentation — https://docs.kernel.org/sound/alsa-configuration.html
+- **Objects Design — PipeWire** — PipeWire — https://pipewire.pages.freedesktop.org/pipewire/page_objects_design.html
+- **PulseAudio Compatibility — PipeWire** — PipeWire — https://docs.pipewire.org/1.6/page_pulseaudio.html
+- **Overview — PipeWire** — PipeWire — https://docs.pipewire.org/devel/page_overview.html
+- **XDG Base Directory Specification** — freedesktop.org — https://specifications.freedesktop.org/basedir/
+- **ip-link(8) — network device configuration** — iproute2/Linux man-pages — https://man7.org/linux/man-pages/man8/ip-link.8.html
+- **ip-address(8) — IP protocol address management** — iproute2/Linux man-pages — https://man7.org/linux/man-pages/man8/ip-address.8.html
+- **ip-route(8) — routing table management** — iproute2/Linux man-pages — https://man7.org/linux/man-pages/man8/ip-route.8.html
+- **ip-rule(8) — routing policy database** — iproute2/Linux man-pages — https://man7.org/linux/man-pages/man8/ip-rule.8.html
+- **ip-neighbour(8) — neighbour/ARP table management** — iproute2/Linux man-pages — https://man7.org/linux/man-pages/man8/ip-neighbour.8.html
+- **udev — Linux device manager** — systemd — https://www.freedesktop.org/software/systemd/man/latest/udev.html
+- **udevadm — udev management tool** — systemd — https://www.freedesktop.org/software/systemd/man/latest/udevadm.html
+- **hwdb — hardware database files** — systemd — https://www.freedesktop.org/software/systemd/man/latest/hwdb.html
+- **systemd-hwdb — hardware database management tool** — systemd — https://www.freedesktop.org/software/systemd/man/latest/systemd-hwdb.html

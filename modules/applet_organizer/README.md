@@ -1,4 +1,4 @@
-# Applet Organizer 0.0.16
+# Applet Organizer 0.0.17
 
 Applet Organizer is an optional, offline **Module API v7** extension for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub). It organizes discovered applets without managing installations or scanning Linux itself.
 
@@ -11,6 +11,7 @@ Applet Organizer is an optional, offline **Module API v7** extension for [LinSpe
 - Put **Problem Finder** in the final built-in **Multi-Layer** category by default, without changing its Favourite status or overriding an existing user-assigned layer.
 - Display **Display Server** by the name used in the organisation applet index; its technical ID stays `display-server`.
 - Recognize **Virtualisation Inspector** under **Userland**, including libvirt/QEMU virtual machines, KVM host capabilities and current guest-environment inspection.
+- Place **Info Explorer** and **Manpage Explorer** under the built-in **Documentation** layer, immediately after **Multi-Layer** and before **Unsorted**. The same update recognises Audio Inspector (Hardware), Config Inspector (Multi-Layer), Network State (Kernel) and Udev Inspector (Userland).
 - Work offline, without automatically installing, updating or downloading applets.
 
 **Compatibility:** Module API 7. Hub **0.2.2** provides Module API 8 with compatibility for earlier APIs; this does not require changing Organizer's declared API. The existing release history records Hub 0.0.9 as the minimum when API 7 was introduced.
@@ -28,6 +29,12 @@ Source: [https://github.com/linspectacles/linspectacles-modules](https://github.
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.17 — Six new applets and Documentation layer
+
+- Adds **Documentation** as a built-in layer immediately after **Multi-Layer** and before **Unsorted**.
+- Adds six Hub-normalized catalogue entries: **Audio Inspector** (Hardware), **Config Inspector** (Multi-Layer), **Network State** (Kernel), **Udev Inspector** (Userland), and **Info Explorer** and **Manpage Explorer** (Documentation).
+- Older explicit user layer orders gain Documentation directly after Multi-Layer without reordering existing layers; existing overrides, Favourites, Module API and unknown-app handling remain unchanged.
 
 ### 0.0.16 — Virtualisation Inspector catalogue addition
 

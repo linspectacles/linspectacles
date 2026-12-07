@@ -1,16 +1,16 @@
 {
-  "entries": 696,
-  "added_entries": 31,
-  "categories": 10,
-  "sources": 170,
-  "added_sources": 8,
-  "reviewed": "2026-11-28",
+  "entries": 774,
+  "added_entries": 78,
+  "categories": 11,
+  "sources": 192,
+  "added_sources": 22,
+  "reviewed": "2026-12-07",
   "all_source_refs_valid": true,
   "all_related_refs_valid": true,
   "unique_entry_ids": true,
   "module_py_ast_valid": true,
   "context_term_refs_valid": true,
-  "release": "0.0.15",
+  "release": "0.0.16",
   "knowledge_update": true,
   "context_update": true,
   "ui_update": false,
@@ -53,5 +53,51 @@
     "new_sources": 8,
     "beespector_reference_version": "0.1.3",
     "scope": "conceptual glossary only; does not add Beespector Byte Library UI or its signature catalogue"
+  },
+  "preserved_entries_from_0_0_15": 696,
+  "preserved_sources_from_0_0_15": 170,
+  "all_0_0_15_entries_preserved": true,
+  "all_0_0_15_sources_preserved": true,
+  "documentation_explorers": {
+    "applet_ids": [
+      "linspectacles-info-explorer",
+      "linspectacles-manpage-explorer"
+    ],
+    "hub_context_ids": [
+      "info-explorer",
+      "manpage-explorer"
+    ],
+    "known_info_version": "0.0.3",
+    "manpage_source_reviewed": true,
+    "terms_added": 34,
+    "info_terms": 18,
+    "manpage_terms": 16,
+    "new_sources": 7,
+    "scope": "Both Info Explorer 0.0.3 and Manpage Explorer 0.1.9 source reviewed; 34 documentation terms",
+    "known_manpage_version": "0.1.9"
+  },
+  "additional_inspectors": {
+    "audio-inspector": {
+      "version": "0.1.1",
+      "layer": "Hardware",
+      "context_terms": 13
+    },
+    "config-inspector": {
+      "version": "0.0.5",
+      "layer": "Multi-Layer",
+      "context_terms": 10
+    },
+    "network-state": {
+      "version": "0.0.10",
+      "layer": "Kernel",
+      "context_terms": 19
+    },
+    "udev-inspector": {
+      "version": "0.0.6",
+      "layer": "Userland",
+      "context_terms": 12
+    },
+    "added_definitions": 44,
+    "added_sources": 15
   }
 }

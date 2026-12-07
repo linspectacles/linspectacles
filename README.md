@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | [Applet Organizer](modules/applet_organizer/) | Favourites and Linux system-stack Layers for applet navigation | Configuration → Applets |
 | [Boot Environment](modules/boot_environment/) | Current boot ID, kernel, command line, firmware and boot-loader context | Dashboard |
-| [Encyclopedia & What's This?](modules/encyclopedia/) | 696 offline Linux definitions, 170 source records, contextual help | Dashboard / contextual action (`Shift+F1`) |
+| [Encyclopedia & What's This?](modules/encyclopedia/) | 774 offline Linux definitions, 192 source records, contextual help | Dashboard / contextual action (`Shift+F1`) |
 | [Privileged Helpers](modules/privileged_helpers/) | Management and provenance of optional applet-declared helpers | Configuration → Helpers; Inspection Coverage |
 | [System Identity](modules/system_identity/) | Distribution, derived system age, kernel, hostname, desktop and session | Dashboard |
 | [System Pulse](modules/system_pulse/) | Live uptime, memory, thermals, I/O pressure, network throughput and battery summary | Dashboard |

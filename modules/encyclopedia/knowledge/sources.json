@@ -850,6 +850,116 @@
       "title": "open(2) — open and possibly create a file",
       "url": "https://man7.org/linux/man-pages/man2/open.2.html",
       "publisher": "Linux man-pages"
+    },
+    "man-man1": {
+      "title": "man(1) — an interface to the system reference manuals",
+      "url": "https://man7.org/linux/man-pages/man1/man.1.html",
+      "publisher": "man-db / Linux manual pages"
+    },
+    "man-pages7": {
+      "title": "man-pages(7) — Linux manual page writing conventions",
+      "url": "https://man7.org/linux/man-pages/man7/man-pages.7.html",
+      "publisher": "Linux man-pages"
+    },
+    "man-apropos1": {
+      "title": "apropos(1) — search manual page names and descriptions",
+      "url": "https://man7.org/linux/man-pages/man1/apropos.1.html",
+      "publisher": "man-db / Linux manual pages"
+    },
+    "man-whatis1": {
+      "title": "whatis(1) — display manual page descriptions",
+      "url": "https://man7.org/linux/man-pages/man1/whatis.1.html",
+      "publisher": "man-db / Linux manual pages"
+    },
+    "man-mandb8": {
+      "title": "mandb(8) — create or update the manual page index",
+      "url": "https://man7.org/linux/man-pages/man8/mandb.8.html",
+      "publisher": "man-db / Linux manual pages"
+    },
+    "texinfo-format": {
+      "title": "GNU Texinfo — Info Format Specification",
+      "url": "https://www.gnu.org/software/texinfo/manual/texinfo/html_node/Info-Format-Specification.html",
+      "publisher": "GNU Texinfo"
+    },
+    "gnu-info-manual": {
+      "title": "GNU Info — Stand-alone Info manual",
+      "url": "https://www.gnu.org/software/texinfo/manual/info-stnd/",
+      "publisher": "GNU Texinfo"
+    },
+    "sound-alsa-proc": {
+      "title": "Proc Files of ALSA Drivers — Linux kernel documentation",
+      "url": "https://docs.kernel.org/sound/designs/procfile.html",
+      "publisher": "Linux kernel documentation"
+    },
+    "sound-alsa-driver": {
+      "title": "ALSA driver configuration — Linux kernel documentation",
+      "url": "https://docs.kernel.org/sound/alsa-configuration.html",
+      "publisher": "Linux kernel documentation"
+    },
+    "sound-pipewire-objects": {
+      "title": "Objects Design — PipeWire",
+      "url": "https://pipewire.pages.freedesktop.org/pipewire/page_objects_design.html",
+      "publisher": "PipeWire"
+    },
+    "sound-pipewire-pulse": {
+      "title": "PulseAudio Compatibility — PipeWire",
+      "url": "https://docs.pipewire.org/1.6/page_pulseaudio.html",
+      "publisher": "PipeWire"
+    },
+    "sound-pipewire-overview": {
+      "title": "Overview — PipeWire",
+      "url": "https://docs.pipewire.org/devel/page_overview.html",
+      "publisher": "PipeWire"
+    },
+    "config-xdg-base": {
+      "title": "XDG Base Directory Specification",
+      "url": "https://specifications.freedesktop.org/basedir/",
+      "publisher": "freedesktop.org"
+    },
+    "network-ip-link": {
+      "title": "ip-link(8) — network device configuration",
+      "url": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+      "publisher": "iproute2/Linux man-pages"
+    },
+    "network-ip-address": {
+      "title": "ip-address(8) — IP protocol address management",
+      "url": "https://man7.org/linux/man-pages/man8/ip-address.8.html",
+      "publisher": "iproute2/Linux man-pages"
+    },
+    "network-ip-route": {
+      "title": "ip-route(8) — routing table management",
+      "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
+      "publisher": "iproute2/Linux man-pages"
+    },
+    "network-ip-rule": {
+      "title": "ip-rule(8) — routing policy database",
+      "url": "https://man7.org/linux/man-pages/man8/ip-rule.8.html",
+      "publisher": "iproute2/Linux man-pages"
+    },
+    "network-ip-neighbour": {
+      "title": "ip-neighbour(8) — neighbour/ARP table management",
+      "url": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+      "publisher": "iproute2/Linux man-pages"
+    },
+    "udev-main": {
+      "title": "udev — Linux device manager",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/udev.html",
+      "publisher": "systemd"
+    },
+    "udev-udevadm": {
+      "title": "udevadm — udev management tool",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/udevadm.html",
+      "publisher": "systemd"
+    },
+    "udev-hwdb": {
+      "title": "hwdb — hardware database files",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/hwdb.html",
+      "publisher": "systemd"
+    },
+    "udev-systemd-hwdb": {
+      "title": "systemd-hwdb — hardware database management tool",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-hwdb.html",
+      "publisher": "systemd"
     }
   }
 }

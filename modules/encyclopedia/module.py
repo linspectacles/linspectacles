@@ -410,6 +410,89 @@ _extend_context("path-inspector", [
 ])
 
 
+# 0.0.16: Contextual documentation terminology for two standalone explorers.
+# Both are grounded in their supplied applet source trees.
+CONTEXT_TERMS["manpage-explorer"] = [
+    "docs.manual-page", "docs.manual-section", "docs.manual-reference",
+    "docs.manual-name", "docs.manpath", "docs.manual-source",
+    "docs.manual-rendering", "docs.manual-synopsis", "docs.manual-see-also",
+    "docs.apropos", "docs.whatis", "docs.mandb", "docs.manual-availability",
+]
+CONTEXT_TERMS["info-explorer"] = [
+    "docs.info-manual", "docs.info-node", "docs.info-top",
+    "docs.info-node-pointer", "docs.info-menu", "docs.info-cross-reference",
+    "docs.info-dir", "docs.infopath", "docs.info-source-directory",
+    "docs.info-compression", "docs.info-indirect", "docs.info-node-search",
+    "docs.info-fts5", "docs.info-cache", "docs.info-scan",
+    "docs.info-scan-cancel", "docs.info-node-history", "docs.info-favourite",
+]
+
+
+# 0.0.16: Contextual coverage for four additional independent LinSpectacles inspectors.
+CONTEXT_TERMS["audio-inspector"] = [
+    "audio.alsa-card",
+    "audio.pcm",
+    "audio.pcm-substream",
+    "audio.midi",
+    "audio.alsa-sequencer",
+    "audio.pipewire-device",
+    "audio.pipewire-node",
+    "audio.pipewire-port",
+    "audio.pipewire-link",
+    "audio.sink",
+    "audio.source",
+    "audio.stream",
+    "audio.pulse-compat"
+]
+CONTEXT_TERMS["config-inspector"] = [
+    "config.configuration-file",
+    "config.system-config",
+    "config.user-config",
+    "config.xdg-config-dirs",
+    "config.dotfile",
+    "config.format-guess",
+    "config.content-sample",
+    "config.secret-masking",
+    "config.config-provenance",
+    "env.xdg-config-home"
+]
+CONTEXT_TERMS["network-state"] = [
+    "netstate.rtnetlink",
+    "netstate.admin-oper",
+    "netstate.address-scope",
+    "netstate.route-table",
+    "netstate.routing-rule",
+    "netstate.neighbour-cache",
+    "netstate.proxy-neighbour",
+    "netstate.network-namespace",
+    "netstate.link-master",
+    "netstate.link-topology",
+    "netstate.vlan",
+    "network.interface",
+    "network.address",
+    "network.prefix",
+    "network.route",
+    "network.default-route",
+    "network.gateway",
+    "network.mtu",
+    "network.mac"
+]
+CONTEXT_TERMS["udev-inspector"] = [
+    "udev.manager",
+    "udev.database",
+    "udev.property",
+    "udev.devpath",
+    "udev.devnode",
+    "udev.device-link",
+    "udev.rule",
+    "udev.rule-precedence",
+    "udev.hwdb",
+    "udev.modalias",
+    "udev.events",
+    "linux.sysfs"
+]
+
+
 
 class KnowledgeBase:
     def __init__(self, root):

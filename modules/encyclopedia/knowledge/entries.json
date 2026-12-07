@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "title": "LinSpectacles Encyclopedia",
-  "version": "0.0.15",
-  "reviewed": "2026-11-28",
-  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware. Current LinSpectacles coverage includes the established inspector family plus TTY/PTY, XDG Desktop Portal, TPM/measured-boot, Linux input-device, desktop-entry/MIME integration, CPU microcode and Device Tree terminology, and Kernel Crypto API registry terminology. This revision also covers read-only KVM/libvirt/QEMU host, local domain, snapshot and current guest-environment terminology. Path Inspector 0.1.6 coverage now includes Hex/ASCII viewing, conservative byte-signature identification, source identity, bounded embedded metadata, and selected-target scan/completeness concepts, informed by the Beespector Byte Library without duplicating its catalogue.",
+  "version": "0.0.16",
+  "reviewed": "2026-12-07",
+  "scope_note": "Definitions are descriptive, source-linked and inspection-oriented; availability varies by kernel, distribution, permissions, userspace version, namespace, filesystem, journal retention and hardware. Current LinSpectacles coverage includes the established inspector family plus TTY/PTY, XDG Desktop Portal, TPM/measured-boot, Linux input-device, desktop-entry/MIME integration, CPU microcode and Device Tree terminology, and Kernel Crypto API registry terminology. This revision also covers read-only KVM/libvirt/QEMU host, local domain, snapshot and current guest-environment terminology. Path Inspector 0.1.6 coverage now includes Hex/ASCII viewing, conservative byte-signature identification, source identity, bounded embedded metadata, and selected-target scan/completeness concepts, informed by the Beespector Byte Library without duplicating its catalogue. Documentation coverage now distinguishes manual-page references from local GNU Info manuals; Info Explorer 0.0.3 and Manpage Explorer 0.1.9 behaviour is grounded in their supplied applet sources. Audio Inspector 0.1.1, Config Inspector 0.0.5, Network State 0.0.10 and Udev Inspector 0.0.6 terminology reflects the supplied source and upstream Linux references; these documentation additions do not execute applet inspections.",
   "categories": [
     "Linux Basics & Identity",
     "Kernel & Modules",
@@ -14,7 +14,8 @@
     "Security & SELinux",
     "Hardware & Power",
     "Packages & Python",
-    "Isolation & Resource Control"
+    "Isolation & Resource Control",
+    "Documentation"
   ],
   "entries": [
     {
@@ -12604,6 +12605,1348 @@
       "sources": [
         "file1",
         "beespector-byte-library"
+      ]
+    },
+    {
+      "id": "docs.manual-page",
+      "term": "Manual page",
+      "category": "Documentation",
+      "aliases": [
+        "manpage",
+        "man page"
+      ],
+      "summary": "A locally installed reference page documenting a command, interface, file format or other system topic.",
+      "details": "The manual-page system groups topic entries by name and section, normally rendered through the man interface.",
+      "why_it_matters": "Explains the documentation units Manpage Explorer is intended to help users browse.",
+      "caution": "A manual page documents a supplied interface; it is not proof that the named command or feature is currently installed or operational.",
+      "related": [
+        "docs.manual-section",
+        "docs.manual-reference"
+      ],
+      "sources": [
+        "man-man1",
+        "man-pages7"
+      ]
+    },
+    {
+      "id": "docs.manual-section",
+      "term": "Manual section",
+      "category": "Documentation",
+      "aliases": [
+        "man section"
+      ],
+      "summary": "A numbered partition of the Unix manual reference catalogue.",
+      "details": "Common sections include 1 for commands, 2 for system calls, 3 for library functions, 5 for configuration formats, 7 for overviews and 8 for administration.",
+      "why_it_matters": "Clarifies why the same name can refer to different topics, such as a command and a function.",
+      "caution": "A section number identifies a documentation class, not a security privilege or runtime capability.",
+      "related": [
+        "docs.manual-page",
+        "docs.manual-reference"
+      ],
+      "sources": [
+        "man-man1",
+        "man-pages7"
+      ]
+    },
+    {
+      "id": "docs.manual-reference",
+      "term": "name(section) notation",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A conventional way to identify a manual entry by name and section, for example printf(3).",
+      "details": "Using both the name and the section disambiguates entries with the same name across different manual sections.",
+      "why_it_matters": "Supports precise selection and cross-references when exploring manual pages.",
+      "caution": "A reference does not guarantee that the page is installed in the current manual search path.",
+      "related": [
+        "docs.manual-section",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.manual-name",
+      "term": "Manual page name",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "The topic identifier by which a manual page is located.",
+      "details": "Names commonly correspond to commands, system calls or documented interfaces; the requested section can narrow the lookup.",
+      "why_it_matters": "Distinguishes a searchable manual entry from a program currently running or installed.",
+      "caution": "Manual topic names are not guaranteed to match package names.",
+      "related": [
+        "docs.manual-section",
+        "docs.manual-reference"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.manpath",
+      "term": "MANPATH",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A search-path environment variable used by some man implementations to locate manual-page hierarchies.",
+      "details": "The man utility can also derive a default search path from configuration and system paths.",
+      "why_it_matters": "Explains why a locally available page might not be discovered through a particular manual search context.",
+      "caution": "MANPATH is a search-path input; it is not the list of pages actually installed.",
+      "related": [
+        "docs.manual-availability",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.manual-source",
+      "term": "Manual page source",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "Markup or text that provides the source material for a formatted manual page.",
+      "details": "Traditional manual pages use roff/groff macros; installed pages may also be compressed or represented through other supported formats.",
+      "why_it_matters": "Helps distinguish stored documentation from the formatted text displayed by a manual reader.",
+      "caution": "Rendering can differ between implementations, and source formatting should not be interpreted as executable commands.",
+      "related": [
+        "docs.manual-rendering",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1",
+        "man-pages7"
+      ]
+    },
+    {
+      "id": "docs.manual-rendering",
+      "term": "Manual page rendering",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "Transformation of a manual-page source into readable output.",
+      "details": "The man interface typically invokes a formatter and pager appropriate to the available manual-page format.",
+      "why_it_matters": "Explains why the displayed reference text may differ from the raw source file.",
+      "caution": "Formatting does not validate the documented command or its applicability to the current system.",
+      "related": [
+        "docs.manual-source",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.manual-synopsis",
+      "term": "SYNOPSIS section",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A conventional manual-page section expressing accepted command forms or interface signatures.",
+      "details": "Brackets often denote optional elements, alternatives may be shown with a vertical bar, and ellipses denote repeatability.",
+      "why_it_matters": "Helps users interpret concise syntax diagrams in documentation.",
+      "caution": "Do not assume all examples or options apply to every software build or version.",
+      "related": [
+        "docs.manual-section",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1",
+        "man-pages7"
+      ]
+    },
+    {
+      "id": "docs.manual-see-also",
+      "term": "SEE ALSO section",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A conventional manual-page section listing related reference entries.",
+      "details": "Related entries are frequently represented using name(section) notation.",
+      "why_it_matters": "Provides a navigation concept for exploring neighbouring documentation topics.",
+      "caution": "A referenced page might be absent from the local installation.",
+      "related": [
+        "docs.manual-reference",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1",
+        "man-pages7"
+      ]
+    },
+    {
+      "id": "docs.apropos",
+      "term": "apropos",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A utility for searching indexed manual-page names and short descriptions.",
+      "details": "Its results depend on the manual-page index and matching search terms.",
+      "why_it_matters": "Distinguishes topical manual lookups from reading the complete page text.",
+      "caution": "An out-of-date or missing index can affect search results.",
+      "related": [
+        "docs.mandb",
+        "docs.whatis"
+      ],
+      "sources": [
+        "man-apropos1"
+      ]
+    },
+    {
+      "id": "docs.whatis",
+      "term": "whatis",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A utility for retrieving short descriptions of manual-page entries.",
+      "details": "It uses the documentation index to describe known topics rather than opening the full manual content.",
+      "why_it_matters": "Explains concise descriptions seen alongside a manual-page inventory.",
+      "caution": "A brief indexed description is not a substitute for the full page or a guarantee of its availability.",
+      "related": [
+        "docs.mandb",
+        "docs.apropos"
+      ],
+      "sources": [
+        "man-whatis1"
+      ]
+    },
+    {
+      "id": "docs.mandb",
+      "term": "mandb",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A utility that creates or updates the index of installed manual pages.",
+      "details": "man-db based systems use its index for name and short-description lookups.",
+      "why_it_matters": "Explains why indexed documentation discovery may differ from the underlying file collection.",
+      "caution": "Index state can lag behind installed content; not every Linux installation uses man-db.",
+      "related": [
+        "docs.apropos",
+        "docs.whatis"
+      ],
+      "sources": [
+        "man-mandb8"
+      ]
+    },
+    {
+      "id": "docs.manual-availability",
+      "term": "Locally available manual",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A manual page accessible from the system’s installed documentation sources and configured search locations.",
+      "details": "Availability can vary by distribution packaging, manual search path, documentation languages and installed packages.",
+      "why_it_matters": "Prevents an absent result from being mistaken for an absent underlying Linux feature.",
+      "caution": "Missing documentation is not proof that the associated subsystem is missing.",
+      "related": [
+        "docs.manpath",
+        "docs.manual-page"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.info-manual",
+      "term": "GNU Info manual",
+      "category": "Documentation",
+      "aliases": [
+        "Info file"
+      ],
+      "summary": "A structured documentation work normally represented as an Info file with navigable nodes.",
+      "details": "Info Explorer 0.0.3 discovers locally installed GNU Info manuals and presents their formatted node contents.",
+      "why_it_matters": "Separates GNU Info manuals from Unix manpages and online documentation.",
+      "caution": "Info Explorer reads local sources only; missing manuals are not automatically downloaded.",
+      "related": [
+        "docs.info-node",
+        "docs.infopath"
+      ],
+      "sources": [
+        "texinfo-format",
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-node",
+      "term": "Info node",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An individually named unit of content within an Info manual.",
+      "details": "A node contains formatted text and may declare navigation pointers, menus and cross-references.",
+      "why_it_matters": "Explains why Info Explorer inventories nodes as well as manuals.",
+      "caution": "A node title is not necessarily unique across different manuals.",
+      "related": [
+        "docs.info-manual",
+        "docs.info-node-pointer"
+      ],
+      "sources": [
+        "texinfo-format",
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-top",
+      "term": "Top node",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "The conventional starting node of a GNU Info manual.",
+      "details": "It commonly provides an overview and a menu to other nodes.",
+      "why_it_matters": "Explains the reader’s Top navigation target.",
+      "caution": "Some malformed or nonstandard Info files may lack a usable Top node.",
+      "related": [
+        "docs.info-node",
+        "docs.info-menu"
+      ],
+      "sources": [
+        "texinfo-format",
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-node-pointer",
+      "term": "Info navigation pointer",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A link from one Info node to another, conventionally named Next, Previous or Up.",
+      "details": "These pointers provide structured navigation independent of the reader’s session history.",
+      "why_it_matters": "Explains Info Explorer’s native node navigation controls.",
+      "caution": "Pointers can be absent or point to destinations that cannot be resolved in available local sources.",
+      "related": [
+        "docs.info-node",
+        "docs.info-node-history"
+      ],
+      "sources": [
+        "texinfo-format"
+      ]
+    },
+    {
+      "id": "docs.info-menu",
+      "term": "Info menu",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A list of references to Info nodes, commonly used to navigate a manual hierarchy.",
+      "details": "Menus may point into the same or a different Info manual.",
+      "why_it_matters": "Explains locally resolved menu navigation.",
+      "caution": "A menu entry is a reference, not a guarantee that its target exists.",
+      "related": [
+        "docs.info-node",
+        "docs.info-cross-reference"
+      ],
+      "sources": [
+        "texinfo-format"
+      ]
+    },
+    {
+      "id": "docs.info-cross-reference",
+      "term": "Info cross-reference",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A reference within Info text to another node or manual.",
+      "details": "GNU Info supports references across manuals as well as within the current one.",
+      "why_it_matters": "Explains highlighted and navigable references in Info Explorer.",
+      "caution": "A reference to an unavailable local manual may remain unresolved.",
+      "related": [
+        "docs.info-menu",
+        "docs.info-node"
+      ],
+      "sources": [
+        "texinfo-format"
+      ]
+    },
+    {
+      "id": "docs.info-dir",
+      "term": "Info directory menu",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A top-level catalogue of Info manuals conventionally held in an Info dir file.",
+      "details": "Info Explorer can use local dir menu entries and embedded manual metadata for categories and descriptions.",
+      "why_it_matters": "Explains where Info Explorer’s inventory descriptions can originate.",
+      "caution": "Directory menu metadata can be missing or incomplete; an absent description is not an acquisition failure.",
+      "related": [
+        "docs.info-manual",
+        "docs.info-scan"
+      ],
+      "sources": [
+        "texinfo-format",
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.infopath",
+      "term": "INFOPATH",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A search-path environment variable identifying directories for GNU Info manuals.",
+      "details": "Info Explorer also examines conventional local Info directories, such as /usr/share/info and /usr/local/share/info.",
+      "why_it_matters": "Explains which local source roots can contribute to the manual inventory.",
+      "caution": "The environment variable does not guarantee that every listed directory is present or readable.",
+      "related": [
+        "docs.info-source-directory",
+        "docs.info-manual"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-source-directory",
+      "term": "Info source directory",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A local directory containing GNU Info manuals or directory metadata.",
+      "details": "Info Explorer explicitly discovers manuals in supported configured roots, rather than searching online.",
+      "why_it_matters": "Clarifies the boundary of the source inventory.",
+      "caution": "An unreadable or unconfigured directory may leave relevant manuals undiscovered.",
+      "related": [
+        "docs.infopath",
+        "docs.info-scan"
+      ],
+      "sources": [
+        "texinfo-format",
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-compression",
+      "term": "Compressed Info file",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A locally stored Info manual whose contents are compressed.",
+      "details": "Info Explorer supports available compressed formats, with some legacy formats depending on installed decompressors.",
+      "why_it_matters": "Explains why file extensions and local decompression support affect documentation availability.",
+      "caution": "Do not report a node acquired if its compressed source cannot be read.",
+      "related": [
+        "docs.info-manual",
+        "docs.info-scan"
+      ],
+      "sources": [
+        "texinfo-format"
+      ]
+    },
+    {
+      "id": "docs.info-indirect",
+      "term": "Indirect Info manual",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An Info manual distributed among split files linked through an indirect table.",
+      "details": "GNU Info format supports indirect references used to address large manuals split across stored files.",
+      "why_it_matters": "Explains how one logical manual can be backed by multiple local source files.",
+      "caution": "A missing split part can make some nodes unavailable even when the manual’s top file exists.",
+      "related": [
+        "docs.info-manual",
+        "docs.info-node"
+      ],
+      "sources": [
+        "texinfo-format"
+      ]
+    },
+    {
+      "id": "docs.info-node-search",
+      "term": "Info node search",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "Searching Info manual names, node titles, descriptions or indexed node contents.",
+      "details": "Info Explorer combines catalogue and full-text matching in a single search field.",
+      "why_it_matters": "Differentiates a documentation query from a system scan.",
+      "caution": "Search results reflect the last acquired local catalogue, not arbitrary online manuals.",
+      "related": [
+        "docs.info-fts5",
+        "docs.info-cache"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-fts5",
+      "term": "SQLite FTS5",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An optional SQLite full-text search extension used for indexed text queries.",
+      "details": "Info Explorer uses FTS5 where available and falls back to word/phrase matching otherwise.",
+      "why_it_matters": "Explains why full-text matching capabilities can depend on the available SQLite build.",
+      "caution": "Not every platform provides FTS5; its absence should not imply manual acquisition failure.",
+      "related": [
+        "docs.info-node-search",
+        "docs.info-cache"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-cache",
+      "term": "Info catalogue cache",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A user-local stored inventory and index derived from successfully acquired Info node text.",
+      "details": "Info Explorer retains a SQLite catalogue and index for reuse, avoiding unnecessary reprocessing of unchanged manual sources.",
+      "why_it_matters": "Explains why the inventory can be shown without a fresh manual scan.",
+      "caution": "Cached content may differ from current installed manuals until an explicit refresh.",
+      "related": [
+        "docs.info-scan",
+        "docs.info-node-search"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-scan",
+      "term": "Info manual scan",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An explicit acquisition pass over configured local GNU Info manual sources.",
+      "details": "Info Explorer’s Scan Info Manuals action builds or refreshes the node catalogue and search index.",
+      "why_it_matters": "Distinguishes acquisition from ordinary reading and search.",
+      "caution": "A completed scan covers supported readable sources, not every possible documentation location.",
+      "related": [
+        "docs.info-cache",
+        "docs.info-source-directory"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-scan-cancel",
+      "term": "Cancelled Info scan",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An explicitly interrupted manual acquisition process.",
+      "details": "Info Explorer retains the preceding valid catalogue if a replacement scan is cancelled or fails.",
+      "why_it_matters": "Explains why a user can continue reading older indexed content after an unsuccessful refresh.",
+      "caution": "Do not treat an incomplete scan as the currently validated catalogue.",
+      "related": [
+        "docs.info-scan",
+        "docs.info-cache"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-node-history",
+      "term": "Info reading history",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A session-local record of nodes visited in a manual reader.",
+      "details": "Info Explorer supports backward and forward reading navigation, distinct from Info Next/Previous/Up pointers.",
+      "why_it_matters": "Explains the difference between browsing history and the manual’s authored structure.",
+      "caution": "Session history is not an archived history of changes to documentation.",
+      "related": [
+        "docs.info-node-pointer",
+        "docs.info-node"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "docs.info-favourite",
+      "term": "Info favourite",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A locally remembered reader bookmark for a selected Info manual or node.",
+      "details": "Info Explorer supports favourites independently of its session-only reading history.",
+      "why_it_matters": "Clarifies saved navigation preferences versus the local documentation catalogue.",
+      "caution": "A saved favourite cannot make a removed or unreadable manual available.",
+      "related": [
+        "docs.info-node-history",
+        "docs.info-cache"
+      ],
+      "sources": [
+        "gnu-info-manual"
+      ]
+    },
+    {
+      "id": "audio.alsa-card",
+      "term": "ALSA sound card",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A sound-card identity exposed by the kernel ALSA subsystem.",
+      "details": "Kernel /proc/asound records may identify the card, driver and available interfaces. A card is not itself an application playback sink.",
+      "why_it_matters": "Distinguishes hardware-side inventory from userspace audio endpoints.",
+      "caution": "ALSA enumeration does not prove an audible output is connected or working.",
+      "related": [
+        "audio.pcm",
+        "audio.pipewire-device"
+      ],
+      "sources": [
+        "sound-alsa-proc",
+        "sound-alsa-driver"
+      ]
+    },
+    {
+      "id": "audio.pcm",
+      "term": "ALSA PCM device",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "An ALSA interface used for digital audio playback or capture.",
+      "details": "A card can expose multiple PCM devices and playback/capture substreams with their own status and parameters.",
+      "why_it_matters": "Explains the PCM Devices view and playback/capture direction.",
+      "caution": "An exposed PCM interface does not mean it is currently active.",
+      "related": [
+        "audio.alsa-card",
+        "audio.pcm-substream"
+      ],
+      "sources": [
+        "sound-alsa-proc"
+      ]
+    },
+    {
+      "id": "audio.pcm-substream",
+      "term": "PCM substream",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "An individually addressed playback or capture stream within an ALSA PCM device.",
+      "details": "ALSA may expose status, hardware and software parameters for a substream through procfs.",
+      "why_it_matters": "Distinguishes substream state from the parent device inventory.",
+      "caution": "Substream metadata can be absent until a device is opened by an application.",
+      "related": [
+        "audio.pcm"
+      ],
+      "sources": [
+        "sound-alsa-proc"
+      ]
+    },
+    {
+      "id": "audio.midi",
+      "term": "MIDI interface",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "An interface for music-control messages rather than sampled PCM sound.",
+      "details": "ALSA exposes raw MIDI devices and sequencer clients/ports where supported.",
+      "why_it_matters": "Prevents confusing MIDI inventory with audio capture or playback.",
+      "caution": "A MIDI endpoint does not imply that an audible synthesizer or route is configured.",
+      "related": [
+        "audio.alsa-card",
+        "audio.alsa-sequencer"
+      ],
+      "sources": [
+        "sound-alsa-driver"
+      ]
+    },
+    {
+      "id": "audio.alsa-sequencer",
+      "term": "ALSA sequencer",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A Linux MIDI/event sequencing service with clients and ports.",
+      "details": "The sequencer routes timestamped MIDI-like events among registered clients and ports.",
+      "why_it_matters": "Explains the separate MIDI & Sequencer inventory.",
+      "caution": "A listed client or port is not evidence of current audio output.",
+      "related": [
+        "audio.midi"
+      ],
+      "sources": [
+        "sound-alsa-driver"
+      ]
+    },
+    {
+      "id": "audio.pipewire-device",
+      "term": "PipeWire Device object",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "An object representing a device in a PipeWire session graph.",
+      "details": "Device objects can expose parameters and relate to audio processing nodes; an ALSA card can map to a PipeWire device.",
+      "why_it_matters": "Clarifies why one physical card and several session objects may coexist.",
+      "caution": "PipeWire objects describe the current user session, not every user or every physical device.",
+      "related": [
+        "audio.alsa-card",
+        "audio.pipewire-node"
+      ],
+      "sources": [
+        "sound-pipewire-objects",
+        "sound-pipewire-pulse"
+      ]
+    },
+    {
+      "id": "audio.pipewire-node",
+      "term": "PipeWire Node",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A processing or stream object in the PipeWire media graph.",
+      "details": "Nodes may represent endpoints or clients and connect through ports and links.",
+      "why_it_matters": "Explains why a stream is not identical to an ALSA PCM device.",
+      "caution": "Node presence alone does not prove that audio is audible or a microphone is recording.",
+      "related": [
+        "audio.pipewire-port",
+        "audio.pipewire-device"
+      ],
+      "sources": [
+        "sound-pipewire-objects",
+        "sound-pipewire-overview"
+      ]
+    },
+    {
+      "id": "audio.pipewire-port",
+      "term": "PipeWire Port",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "An input or output connection point belonging to a PipeWire Node.",
+      "details": "Ports provide the endpoints that can be joined by graph links.",
+      "why_it_matters": "Allows precise interpretation of audio graph routing.",
+      "caution": "Ports can exist without an active connection.",
+      "related": [
+        "audio.pipewire-node",
+        "audio.pipewire-link"
+      ],
+      "sources": [
+        "sound-pipewire-objects",
+        "sound-pipewire-overview"
+      ]
+    },
+    {
+      "id": "audio.pipewire-link",
+      "term": "PipeWire Link",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A graph relationship connecting two compatible PipeWire ports.",
+      "details": "Links express the graph topology captured by the PipeWire backend.",
+      "why_it_matters": "Explains the Links view and the distinction from an inferred route.",
+      "caution": "Native PulseAudio does not expose this PipeWire graph, so links can be unsupported.",
+      "related": [
+        "audio.pipewire-port",
+        "audio.pipewire-node"
+      ],
+      "sources": [
+        "sound-pipewire-overview"
+      ]
+    },
+    {
+      "id": "audio.sink",
+      "term": "Audio sink",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A userspace playback endpoint exposed by PipeWire or native PulseAudio.",
+      "details": "A sink generally accepts playback streams and can represent a selectable output device.",
+      "why_it_matters": "Distinguishes playback endpoints from sources and ALSA cards.",
+      "caution": "A sink can exist even when sound is muted, disconnected or otherwise inaudible.",
+      "related": [
+        "audio.source",
+        "audio.stream"
+      ],
+      "sources": [
+        "sound-pipewire-pulse"
+      ]
+    },
+    {
+      "id": "audio.source",
+      "term": "Audio source",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A userspace capture endpoint exposed by PipeWire or native PulseAudio.",
+      "details": "A source can correspond to an input device or a monitor of output audio.",
+      "why_it_matters": "Explains capture endpoint identities and source types.",
+      "caution": "A monitor source is not necessarily a microphone.",
+      "related": [
+        "audio.sink",
+        "audio.stream"
+      ],
+      "sources": [
+        "sound-pipewire-pulse"
+      ]
+    },
+    {
+      "id": "audio.stream",
+      "term": "Audio stream",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A current playback or capture stream represented by a userspace audio server.",
+      "details": "Application-owned streams are associated with clients and routing targets where reported.",
+      "why_it_matters": "Interprets the Streams view without inventing media activity.",
+      "caution": "Presence is not proof of audible playback, live capture or access to another session.",
+      "related": [
+        "audio.sink",
+        "audio.source"
+      ],
+      "sources": [
+        "sound-pipewire-objects",
+        "sound-pipewire-pulse"
+      ]
+    },
+    {
+      "id": "audio.pulse-compat",
+      "term": "PipeWire PulseAudio compatibility",
+      "category": "Hardware & Power",
+      "aliases": [],
+      "summary": "A PipeWire compatibility service implementing the PulseAudio protocol.",
+      "details": "A PipeWire session can offer the PulseAudio protocol without running a separate native PulseAudio sound server.",
+      "why_it_matters": "Avoids double-counting audio servers and misidentifying backends.",
+      "caution": "Compatibility protocol support does not imply a second independent server.",
+      "related": [
+        "audio.pipewire-node",
+        "audio.sink"
+      ],
+      "sources": [
+        "sound-pipewire-pulse"
+      ]
+    },
+    {
+      "id": "config.configuration-file",
+      "term": "Configuration file",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A file containing settings that may be consumed by a system component or application.",
+      "details": "Candidate discovery uses locations and naming conventions; it is not a universal registry of effective settings.",
+      "why_it_matters": "Explains why Config Inspector can find candidates without asserting active use.",
+      "caution": "File existence does not prove a program reads or applies its contents.",
+      "related": [
+        "config.system-config",
+        "config.user-config"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.system-config",
+      "term": "System configuration directory",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A conventional location for system-wide configuration, often under /etc.",
+      "details": "System, vendor and runtime settings may have distinct directories and precedence models.",
+      "why_it_matters": "Distinguishes conventional system configuration from application data and user settings.",
+      "caution": "The effective configuration cannot be inferred merely from a file path.",
+      "related": [
+        "config.configuration-file",
+        "config.user-config"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.user-config",
+      "term": "User configuration directory",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A per-user location for program settings, often based on XDG_CONFIG_HOME.",
+      "details": "The XDG base-directory rules define conventional storage locations, while individual applications may use others.",
+      "why_it_matters": "Explains user-specific and dotfile discovery scopes.",
+      "caution": "Not every setting lives under ~/.config or follows XDG conventions.",
+      "related": [
+        "env.xdg-config-home",
+        "config.system-config"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.xdg-config-dirs",
+      "term": "XDG_CONFIG_DIRS",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "An environment variable listing system configuration base directories in priority order.",
+      "details": "Applications following the XDG Base Directory Specification may search these directories for configuration.",
+      "why_it_matters": "Explains a configurable discovery scope outside /etc alone.",
+      "caution": "A search path does not show which file a particular application actually loaded.",
+      "related": [
+        "env.xdg-config-home",
+        "config.user-config"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.dotfile",
+      "term": "Configuration dotfile",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A file in a home directory whose name begins with a dot and may contain application settings.",
+      "details": "Traditional dotfiles coexist with XDG-managed configuration trees.",
+      "why_it_matters": "Explains why home-directory discovery includes some dotfile conventions.",
+      "caution": "A hidden filename is not sufficient proof that a file is configuration.",
+      "related": [
+        "config.user-config",
+        "config.configuration-file"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.format-guess",
+      "term": "Configuration format recognition",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Best-effort identification of the apparent format of configuration text.",
+      "details": "Extensions, location conventions and bounded file samples can indicate formats such as INI, TOML, YAML or JSON.",
+      "why_it_matters": "Keeps format identification distinct from validation and interpretation.",
+      "caution": "Recognition neither validates syntax nor proves that an application will accept the file.",
+      "related": [
+        "config.configuration-file",
+        "config.content-sample"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.content-sample",
+      "term": "Bounded configuration sample",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A limited read of a selected portion of a file used for recognition or viewing.",
+      "details": "Config Inspector uses bounded reads and may explicitly report truncation.",
+      "why_it_matters": "Makes acquisition limits and incomplete reading visible.",
+      "caution": "An incomplete sample must not be presented as the entire configuration.",
+      "related": [
+        "config.format-guess",
+        "config.secret-masking"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.secret-masking",
+      "term": "Best-effort secret masking",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Attempted suppression of recognisable sensitive-looking values in displayed text.",
+      "details": "Masking may recognise known key names and patterns but cannot reliably find every credential or secret.",
+      "why_it_matters": "Helps explain the privacy limitation on selected-file display.",
+      "caution": "Never treat a masked view as guaranteed safe for publication.",
+      "related": [
+        "config.content-sample"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "config.config-provenance",
+      "term": "Configuration provenance",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Evidence describing where and how a configuration candidate was discovered or read.",
+      "details": "Sources, timestamps, permissions, path and helper use can be recorded without claiming active application use.",
+      "why_it_matters": "Distinguishes file evidence from effective runtime configuration.",
+      "caution": "A privileged acquisition method does not automatically make a file authoritative.",
+      "related": [
+        "config.configuration-file"
+      ],
+      "sources": [
+        "config-xdg-base"
+      ]
+    },
+    {
+      "id": "netstate.rtnetlink",
+      "term": "rtnetlink (NETLINK_ROUTE)",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "The Linux netlink interface for observing and configuring routing, links and address state.",
+      "details": "Network State uses iproute2 structured JSON to expose kernel-reported network objects.",
+      "why_it_matters": "Identifies the source behind the network-state inventories.",
+      "caution": "Observed state belongs to the current network namespace; it may differ from the host namespace.",
+      "related": [
+        "network.interface",
+        "network.route"
+      ],
+      "sources": [
+        "network-ip-link",
+        "network-ip-route"
+      ]
+    },
+    {
+      "id": "netstate.admin-oper",
+      "term": "Administrative and operational link state",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "Two distinct aspects of a network interface: configured administrative state and reported operational state.",
+      "details": "Administratively UP does not guarantee carrier, usable addresses or internet connectivity.",
+      "why_it_matters": "Explains why Network State shows both columns.",
+      "caution": "Neither flag alone proves that external network communication succeeds.",
+      "related": [
+        "network.interface",
+        "network.mtu"
+      ],
+      "sources": [
+        "network-ip-link"
+      ]
+    },
+    {
+      "id": "netstate.address-scope",
+      "term": "IP address scope",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "An indicator of the intended reachability context of an address.",
+      "details": "Scopes such as host, link and global have different meanings; address lifetime and flags are additional separate attributes.",
+      "why_it_matters": "Clarifies why an assigned IP does not automatically mean internet access.",
+      "caution": "Global scope describes address scope, not proof of a functioning route.",
+      "related": [
+        "network.address",
+        "network.prefix"
+      ],
+      "sources": [
+        "network-ip-address"
+      ]
+    },
+    {
+      "id": "netstate.route-table",
+      "term": "Routing table",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "A named or numbered collection of routes consulted during routing decisions.",
+      "details": "Linux supports multiple tables; showing only the main table can miss policy and local routes.",
+      "why_it_matters": "Explains why Network State inventories all exposed tables.",
+      "caution": "A route entry does not guarantee its next hop is reachable.",
+      "related": [
+        "network.route",
+        "netstate.routing-rule"
+      ],
+      "sources": [
+        "network-ip-route"
+      ]
+    },
+    {
+      "id": "netstate.routing-rule",
+      "term": "Routing policy rule",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "A rule in the routing policy database selecting an action or lookup according to packet attributes.",
+      "details": "Priority, address family, match selectors and action help determine which routing table is consulted.",
+      "why_it_matters": "Explains the separate Routing Rules view.",
+      "caution": "Rules describe decision policy, not observed network traffic.",
+      "related": [
+        "netstate.route-table",
+        "network.route"
+      ],
+      "sources": [
+        "network-ip-rule"
+      ]
+    },
+    {
+      "id": "netstate.neighbour-cache",
+      "term": "Neighbour cache",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "Kernel-maintained local-link address-resolution entries for IPv4 or IPv6.",
+      "details": "Entries may record IP and link-layer addresses plus reachability state.",
+      "why_it_matters": "Explains the Neighbours inventory.",
+      "caution": "An empty cache does not mean no devices exist nearby.",
+      "related": [
+        "network.mac",
+        "network.address"
+      ],
+      "sources": [
+        "network-ip-neighbour"
+      ]
+    },
+    {
+      "id": "netstate.proxy-neighbour",
+      "term": "Proxy neighbour entry",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "A kernel neighbour entry advertising or answering for an address on behalf of another node.",
+      "details": "Proxy ARP and proxy NDP records are queried separately from ordinary neighbour entries.",
+      "why_it_matters": "Explains why proxy acquisition failure can make a snapshot partial.",
+      "caution": "Proxy entries do not establish that an end-to-end connection will work.",
+      "related": [
+        "netstate.neighbour-cache"
+      ],
+      "sources": [
+        "network-ip-neighbour"
+      ]
+    },
+    {
+      "id": "netstate.network-namespace",
+      "term": "Network namespace",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "An isolated Linux network-stack context with its own links, addresses and routing tables.",
+      "details": "A program views the network namespace of its own process unless explicitly switched.",
+      "why_it_matters": "Explains the namespace ID reported with each snapshot.",
+      "caution": "Container snapshots can differ from the host initial namespace.",
+      "related": [
+        "netstate.rtnetlink",
+        "network.interface"
+      ],
+      "sources": [
+        "network-ip-link"
+      ]
+    },
+    {
+      "id": "netstate.link-master",
+      "term": "Link master relationship",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "A kernel-reported association where a network interface is enslaved to another device such as a bridge, bond or VRF.",
+      "details": "Such associations form logical topology relationships.",
+      "why_it_matters": "Explains the Master and Relationship columns.",
+      "caution": "A logical link relationship is not a map of physical cables or switches.",
+      "related": [
+        "network.interface",
+        "netstate.link-topology"
+      ],
+      "sources": [
+        "network-ip-link"
+      ]
+    },
+    {
+      "id": "netstate.link-topology",
+      "term": "Logical link topology",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "Relationships between kernel network devices such as bridges, VLANs, bonds and virtual peers.",
+      "details": "The topology view reports known master, parent, kind and relationship attributes.",
+      "why_it_matters": "Helps distinguish logical interfaces from external hardware connectivity.",
+      "caution": "Kernel-reported relationships do not reveal every switch, cable or remote endpoint.",
+      "related": [
+        "netstate.link-master",
+        "network.interface"
+      ],
+      "sources": [
+        "network-ip-link"
+      ]
+    },
+    {
+      "id": "netstate.vlan",
+      "term": "VLAN network interface",
+      "category": "Networking",
+      "aliases": [],
+      "summary": "A virtual link used to carry traffic for a VLAN identifier over a parent interface.",
+      "details": "Linux reports VLAN subinterfaces and their parent/link attributes through kernel networking state.",
+      "why_it_matters": "Explains parent relationships in Link Topology.",
+      "caution": "A configured VLAN interface does not prove that the upstream network transports that VLAN.",
+      "related": [
+        "netstate.link-topology"
+      ],
+      "sources": [
+        "network-ip-link"
+      ]
+    },
+    {
+      "id": "udev.manager",
+      "term": "udev device manager",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Userspace machinery for processing kernel device events and recording device properties and naming information.",
+      "details": "systemd-udevd processes device events and applies configured rules; udevadm can inspect recorded state.",
+      "why_it_matters": "Separates kernel device existence from userspace device administration.",
+      "caution": "A recorded database value does not prove how a past rule evaluated.",
+      "related": [
+        "udev.database",
+        "udev.rule"
+      ],
+      "sources": [
+        "udev-main"
+      ]
+    },
+    {
+      "id": "udev.database",
+      "term": "udev device database",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "The userspace record of devices, properties and links known to udev.",
+      "details": "udevadm info --export-db can provide a snapshot; its records are not automatically a hardware inventory.",
+      "why_it_matters": "Explains the Devices and Properties views.",
+      "caution": "Database state and current filesystem state can differ.",
+      "related": [
+        "udev.property",
+        "udev.device-link"
+      ],
+      "sources": [
+        "udev-udevadm"
+      ]
+    },
+    {
+      "id": "udev.property",
+      "term": "udev device property",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A key/value field recorded for a device by udev.",
+      "details": "Properties describe identifiers, tags or rule-derived attributes, and their exact keys and values matter.",
+      "why_it_matters": "Clarifies the global Properties inventory.",
+      "caution": "A property value of 0 or an empty string must not be treated as absent.",
+      "related": [
+        "udev.database"
+      ],
+      "sources": [
+        "udev-udevadm"
+      ]
+    },
+    {
+      "id": "udev.devpath",
+      "term": "DEVPATH",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A path identifying a device within the kernel device tree.",
+      "details": "udev records can reference sysfs-backed device paths and related parent devices.",
+      "why_it_matters": "Supports interpreting device and parent attribute inspection.",
+      "caution": "DEVPATH is not the same as a /dev node or a user-visible filesystem path to arbitrary data.",
+      "related": [
+        "linux.sysfs",
+        "udev.database"
+      ],
+      "sources": [
+        "udev-udevadm"
+      ]
+    },
+    {
+      "id": "udev.devnode",
+      "term": "Device node",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A special filesystem entry, commonly under /dev, used to access a device.",
+      "details": "A udev database record can include the device node path when one is applicable.",
+      "why_it_matters": "Distinguishes recorded device identity from a checked existing node.",
+      "caution": "Not every kernel device has a corresponding /dev node.",
+      "related": [
+        "udev.devpath",
+        "udev.device-link"
+      ],
+      "sources": [
+        "udev-main"
+      ]
+    },
+    {
+      "id": "udev.device-link",
+      "term": "udev device link",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A registered symbolic link intended to provide an alternative name for a device node.",
+      "details": "Udev Inspector separately checks whether a recorded symlink still exists and points to its expected destination.",
+      "why_it_matters": "Explains the distinction between registered and verified links.",
+      "caution": "A database registration is not proof that the symlink exists on disk.",
+      "related": [
+        "udev.devnode",
+        "udev.database"
+      ],
+      "sources": [
+        "udev-udevadm"
+      ]
+    },
+    {
+      "id": "udev.rule",
+      "term": "udev rule",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A statement in a .rules file describing matches and assignments for processed device events.",
+      "details": "Rule files are evaluated by udev subject to ordering and matching semantics.",
+      "why_it_matters": "Provides context for the Rules Files and Rule Statements inventories.",
+      "caution": "A rule present on disk is not proof that it executed or was loaded by the current daemon.",
+      "related": [
+        "udev.rule-precedence",
+        "udev.manager"
+      ],
+      "sources": [
+        "udev-main"
+      ]
+    },
+    {
+      "id": "udev.rule-precedence",
+      "term": "udev rule-file precedence",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Ordering and masking rules for udev configuration files with the same name in different directories.",
+      "details": "An effective on-disk file can override another, while symlinking a rule filename to /dev/null can mask it.",
+      "why_it_matters": "Explains shadowed and masked rule-file status.",
+      "caution": "File precedence does not prove the daemon has reloaded changes.",
+      "related": [
+        "udev.rule"
+      ],
+      "sources": [
+        "udev-main"
+      ]
+    },
+    {
+      "id": "udev.hwdb",
+      "term": "udev hardware database (hwdb)",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A collection of device match patterns and associated metadata properties.",
+      "details": "Source .hwdb files can be compiled into a queryable database; source presence and compiled availability are distinct.",
+      "why_it_matters": "Clarifies the Hardware Database view.",
+      "caution": "A source record is not proof that the compiled database is current.",
+      "related": [
+        "udev.modalias",
+        "udev.manager"
+      ],
+      "sources": [
+        "udev-hwdb",
+        "udev-systemd-hwdb"
+      ]
+    },
+    {
+      "id": "udev.modalias",
+      "term": "Device modalias",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "A string representing a device match identity used by driver matching or hardware database lookups.",
+      "details": "An explicit systemd-hwdb query can test which compiled metadata matches the provided modalias.",
+      "why_it_matters": "Explains user-initiated HWDB queries.",
+      "caution": "A matching hwdb entry does not guarantee a driver is bound or hardware is functioning.",
+      "related": [
+        "udev.hwdb",
+        "kernel.module-alias"
+      ],
+      "sources": [
+        "udev-systemd-hwdb"
+      ]
+    },
+    {
+      "id": "udev.events",
+      "term": "Processed udev events",
+      "category": "Linux Basics & Identity",
+      "aliases": [],
+      "summary": "Events emitted from the udev processing path after handling a device change.",
+      "details": "Udev Inspector captures them only when the user starts monitoring and bounds its event buffer.",
+      "why_it_matters": "Distinguishes transient events from snapshots of recorded device state.",
+      "caution": "A capture cannot reconstruct events that occurred before monitoring began.",
+      "related": [
+        "udev.manager",
+        "udev.database"
+      ],
+      "sources": [
+        "udev-udevadm"
+      ]
+    },
+    {
+      "id": "docs.man-scan",
+      "term": "Manual-page catalogue scan",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "An explicit local acquisition of installed manual pages for a reader index.",
+      "details": "Manpage Explorer scans configured local manual directories, can cancel a scan, and retains the preceding valid catalogue on cancellation/failure.",
+      "why_it_matters": "Explains when documentation becomes searchable in Manpage Explorer.",
+      "caution": "An incomplete or failed scan must not be presented as a complete fresh catalogue.",
+      "related": [
+        "docs.manual-page",
+        "docs.man-cache"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.man-cache",
+      "term": "Manual-page catalogue cache",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "A user-local index of discovered and rendered manual references.",
+      "details": "Manpage Explorer uses a persistent SQLite catalogue and search index to avoid repeated rendering where sources remain unchanged.",
+      "why_it_matters": "Explains why earlier documents remain available without an immediate new scan.",
+      "caution": "A cache can be older than the files currently installed.",
+      "related": [
+        "docs.man-scan",
+        "docs.manual-rendering"
+      ],
+      "sources": [
+        "man-man1"
+      ]
+    },
+    {
+      "id": "docs.man-fulltext",
+      "term": "Manual-page full-text search",
+      "category": "Documentation",
+      "aliases": [],
+      "summary": "Search across indexed contents of locally collected manuals rather than names alone.",
+      "details": "Manpage Explorer uses SQLite FTS5 where available and a word/phrase fallback otherwise.",
+      "why_it_matters": "Distinguishes searching reference text from looking up a manual name or section.",
+      "caution": "Only successfully indexed local contents are searchable.",
+      "related": [
+        "docs.man-cache",
+        "docs.manual-name"
+      ],
+      "sources": [
+        "man-man1"
       ]
     }
   ]
