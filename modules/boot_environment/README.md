@@ -1,4 +1,4 @@
-# Boot Environment 0.0.5
+# Boot Environment 0.0.6
 
 Optional, read-only Dashboard context for the **currently running boot** in [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub).
 
@@ -37,10 +37,14 @@ For packaging details, see [`packaging/rpm/README-RPM.md`](packaging/rpm/README-
 
 ## Project and licence
 
-Source: [https://github.com/linspectacles/linspectacles-modules](https://github.com/linspectacles/linspectacles-modules)  
+Source: [https://github.com/linspectacles/linspectacles](https://github.com/linspectacles/linspectacles)  
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.6 — Repository consolidation
+
+- Update the canonical repository URL for the consolidated LinSpectacles ecosystem. No runtime, API, catalogue, knowledge or RPM-builder changes.
 
 ### 0.0.5 — Repository/RPM publication corrective
 

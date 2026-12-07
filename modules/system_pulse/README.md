@@ -1,4 +1,4 @@
-# System Pulse 0.0.9
+# System Pulse 0.0.10
 
 Optional live Dashboard summary for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1). It never appears in the sidebar or scans another inspector applet.
 
@@ -25,10 +25,14 @@ For packaging details, see [`packaging/rpm/README-RPM.md`](packaging/rpm/README-
 
 ## Project and licence
 
-Source: [https://github.com/linspectacles/linspectacles-modules](https://github.com/linspectacles/linspectacles-modules)  
+Source: [https://github.com/linspectacles/linspectacles](https://github.com/linspectacles/linspectacles)  
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.10 — Repository consolidation
+
+- Update the canonical repository URL for the consolidated LinSpectacles ecosystem. No runtime, API, catalogue, knowledge or RPM-builder changes.
 
 ### 0.0.9 — Repository/RPM publication corrective
 

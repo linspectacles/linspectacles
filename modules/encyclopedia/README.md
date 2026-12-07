@@ -1,4 +1,4 @@
-# Encyclopedia & What's This? 0.0.16
+# Encyclopedia & What's This? 0.0.17
 
 An optional, offline reference and contextual-help module for [LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub) (Module API 1).
 
@@ -34,10 +34,15 @@ For packaging details, see [`packaging/rpm/README-RPM.md`](packaging/rpm/README-
 
 ## Project and licence
 
-Source: [https://github.com/linspectacles/linspectacles-modules](https://github.com/linspectacles/linspectacles-modules)  
+Source: [https://github.com/linspectacles/linspectacles](https://github.com/linspectacles/linspectacles)  
 Licence: GPL-3.0-or-later. Copyright © 2026 brunonlinespace.
 
 ## Release history
+
+### 0.0.17 — Repository consolidation
+
+- Update the canonical repository URL for the consolidated LinSpectacles ecosystem. No runtime, API, catalogue, knowledge or RPM-builder changes.
+- Knowledge dataset and its historical QA record remain at 0.0.16, unchanged.
 
 ### 0.0.16 — Six new applets: documentation and system concepts
 
