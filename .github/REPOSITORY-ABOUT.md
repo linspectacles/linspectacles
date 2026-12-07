@@ -1,13 +1,11 @@
 # GitHub repository metadata
 
-The GitHub repository **About** settings must be applied on GitHub; Markdown files cannot automatically update the site's description or topics.
+**Repository:** https://github.com/linspectacles/linspectacles
 
-**Repository:** https://github.com/linspectacles/linspectacles-modules
+**Description:** Official LinSpectacles ecosystem repository: six Hub Modules, RPM metapackages, screenshots and project documentation.
 
-**Description:** Official optional modules for LinSpectacles Hub: applet organization, offline help, system context, live Dashboard summaries and privileged-helper management.
-
-**Website:** https://github.com/linspectacles/linspectacles-hub
+**Website:** https://linspectacles.neocities.org
 
 **Suggested topics:** `linspectacles`, `linux`, `fedora`, `rpm`, `python`, `pyqt6`, `system-inspection`, `linux-utilities`
 
-In GitHub, open the repository's About section and edit the description, website and topics. Do not change the repository name or the module IDs.
+Apply these settings in the repository's GitHub About section. The website URL can be switched after the dedicated GitHub Pages site is published.
