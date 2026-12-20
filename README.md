@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/linspectacles/linspectacles-hub/blob/main/linspectacles/assets/linspectacles-logo.png" alt="LinSpectacles penguin X-ray roundel" width="180">
+  <img src="https://github.com/linspectacles/linspectacles-hub/blob/0741e00f0cc930cbd6a8cd68562fc0f9dc2e458b/linspectacles/assets/linspectacles-logo.png" alt="LinSpectacles penguin X-ray roundel" width="180">
 </p>
 
 # LinSpectacles
 
 **Linux Inspection Suite — Expose. Explore. Explain.**
 
-> Focused Linux inspection tools for people who want to see what the system is actually reporting. Expose the subsystem. Preserve the evidence. Keep the tool focused.**
+> Focused Linux inspection tools for people who want to see what the system is actually reporting. Design principles are: **Expose the subsystem. Preserve the evidence. Keep the tool focused.**
 
 Repository: **https://github.com/linspectacles/**
 
@@ -14,9 +14,9 @@ Repository: **https://github.com/linspectacles/**
 
 LinSpectacles is an open-source family of graphical Linux inspectors built around a simple idea: **one subsystem, one focused tool, one honest view of the underlying data**.
 
-Rather than hiding Linux behind generic dashboards, LinSpectacles gives familiar system interfaces a clear graphical face — while preserving their native terminology, provenance, and boundaries.
+Rather than hiding Linux behind generic dashboards, LinSpectacles gives familiar command-line interfaces a clear graphical face — while preserving their native terminology, provenance, and boundaries.
 
-The project includes standalone inspectors, live monitoring tools, and the **LinSpectacles Hub**, which brings them together without making the individual applets dependent on the Hub.
+The project includes several standalone inspectors (the Applets) including a few live monitoring tools, and the **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)**, which brings them together without making the individual applets dependent on the Hub.
 
 ---
 
@@ -24,7 +24,7 @@ The project includes standalone inspectors, live monitoring tools, and the **Lin
 
 Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit.
 
-The index follows the **Linux system-layer model used by Applet Organizer**. Empty layers are omitted here to keep the organisation profile compact.
+The index below follows a **Linux system-layer model** (also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)**).
 
 ### Hardware
 
@@ -191,11 +191,33 @@ The architectural rule is simple:
 
 > **Inspectors inspect Linux. Hub modules enhance the workbench.**
 
+The Hub can run directly from source on any Linux distro, as well as from COPR as RPM-native; the Hub is also compatible with **[Suite Pythoine](https://github.com/pythoine/)** so it can run as a Pythoine managed component.
+
 ---
 
-## Installing LinSpectacles
+## Running LinSpectacles
 
-LinSpectacles is published for Fedora through COPR. Enable the repository:
+LinSpectacles components can run directly from source on any Linux system meeting the minimum requirements - commonly Python3 and PyQt6.
+
+### Directly from soure
+
+On any LinSpectacles applet root folder:
+
+```bash
+python3 standalone.py
+```
+
+Additionally, applets can be installed into the Hub by ```.zip``` drag-and-drop or via the Hub's graphical interface. Once installed, they can simply be launched through the Hub sidebar.
+
+On the LinSpectacles Hub root folder:
+
+```bash
+python3 main.py
+```
+
+### Install as RPM-native packages
+
+LinSpectacles is additionally published for Fedora through **[COPR](https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/)**. Enable the repository:
 
 ```bash
 sudo dnf copr enable brunonlinespace/linspectacles
@@ -234,18 +256,16 @@ The next stage is therefore not simply about adding more inspectors. It is about
 
 ---
 
-# Author
+## Author
 
 LinSpectacles and the surrounding software family are independent
-open-source projects created under the brunonlinespace identity.
+open-source projects created under the **[brunonlinespace](https://github.com/brunonlinespace/)** identity. You can visit my website: [brunonlinespace.neocities.org](https://brunonlinespace.neocities.org/)
 
-Website: [brunonlinespace.neocities.org](https://brunonlinespace.neocities.org/)
-
-Copyright © 2026 Bruno G. Machado (**[brunonlinespace](https://github.com/brunonlinespace/)**).
+Copyright © 2026 Bruno G. Machado
 
 ---
 
-# License
+## License
 
 See the `LICENSE` file included with the source distribution for the
 licence applicable to this repository.
@@ -256,18 +276,19 @@ independently maintained projects.
 
 ---
 
-## Repositories
+## Important Links
 
 Browse the organisation for individual applets, experiments and source releases:
 
-- GitHub: **https://github.com/linspectacles/**
+- LinSpectacles GitHub: **https://github.com/linspectacles/**
+- LinSpectacles Website: **https://linspectacles.neocities.org**
 
-Each applet repository documents its own current status, dependencies, version and usage. LinSpectacles Hub and components available here:
+Each applet repository documents its own current status, dependencies, version and usage. LinSpectacles Hub and its components are available here:
 
 - LinSpectacles Hub: **https://github.com/linspectacles/linspectacles-hub**
 - LinSpectacles Hub Modules: **https://github.com/linspectacles/linspectacles/tree/main/modules**
 
-LinSpectacles should work on all Linux distributions supporting the established requiremements. Additionally, further RPM-native runtimes have been compiled for Fedora-based distros:
+LinSpectacles should work on **all Linux distributions** supporting the established requiremements. Additionally, RPM-native packages are provided for Fedora-based distros:
 
 - LinSpectacles Metapackages on GitHub: **https://github.com/linspectacles/linspectacles/tree/main/metapackages**
 - LinSpectacles Repository on COPR: **https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/**
