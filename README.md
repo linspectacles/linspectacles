@@ -6,25 +6,23 @@
 
 **Linux Inspection Suite — Expose. Explore. Explain.**
 
-> Focused Linux inspection tools for people who want to see what the system is actually reporting. Design principles are: **Expose the subsystem. Preserve the evidence. Keep the tool focused.**
+> Focused Linux inspection tools for people who want to see what the system is actually reporting. Design principles are: **Expose the subsystem. Preserve the evidence. Keep the tools focused.**
 
 Repository: **https://github.com/linspectacles/**
 
-### What is LinSpectacles
+### What is LinSpectacles?
 
 LinSpectacles is an open-source family of graphical Linux inspectors built around a simple idea: **one subsystem, one focused tool, one honest view of the underlying data**.
 
 Rather than hiding Linux behind generic dashboards, LinSpectacles gives familiar command-line interfaces a clear graphical face — while preserving their native terminology, provenance, and boundaries.
 
-The project includes several standalone inspectors (the Applets) including a few live monitoring tools, and the **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)**, which brings them together without making the individual applets dependent on the Hub.
+The project includes several standalone inspectors (the Applets) and a few live monitoring tools (such as the **[LinSpectacles Resource Monitor](https://github.com/linspectacles/linux-resmon)**), and the **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)**, which brings them together for easier access without making the individual applets dependent on itself.
 
 ---
 
 ## Applets
 
-Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit.
-
-The index below follows a **Linux system-layer model** (also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)**).
+Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit. The index below follows a **Linux system-layer model** (also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)**).
 
 ### Hardware
 
@@ -134,7 +132,7 @@ A good applet should be able to answer:
 
 The project may take inspiration from tools on other operating systems, but it does not rename Linux concepts simply to imitate them.
 
-Linux data should remain recognisably Linux.
+> Linux data should remain recognisably Linux.
 
 ### Read-only by default
 
@@ -180,36 +178,36 @@ The applets remain independently useful. The Hub adds shared navigation and opti
 
 Hub modules include capabilities such as:
 
-- **Applet Organizer**
-- **Boot Environment**
-- **Encyclopedia & What’s This?**
-- **Privileged Helpers**
-- **System Identity**
-- **System Pulse**
+- **Applet Organizer** — Favourites and Linux 13-System-stack Layers for applet navigation.
+- **Boot Environment** — Adds a Dashboard widget with current boot ID, kernel, command line, firmware and boot-loader context.
+- **Encyclopedia & What’s This?** — Hundreds offline Linux definitions, source records, and contextual help.
+- **Privileged Helpers** — Management and provenance of optional applet-declared helpers.
+- **System Identity** — Adds a Dashboard widget with distribution, derived system age, kernel, hostname, desktop and session.
+- **System Pulse** — Adds a Dashboard widget with live uptime, memory, thermals, I/O pressure, network throughput and battery summary.
 
 The architectural rule is simple:
 
 > **Inspectors inspect Linux. Hub modules enhance the workbench.**
 
-The Hub can run directly from source on any Linux distro, as well as from COPR as RPM-native; the Hub is also compatible with **[Suite Pythoine](https://github.com/pythoine/)** so it can run as a Pythoine managed component.
+The Hub can run directly from source on **any Linux distro**, as well as RPM-native through COPR; the Hub is also compatible with **[Suite Pythoine](https://github.com/pythoine/)** so it can run as a Pythoine managed extension.
 
 ---
 
 ## Running LinSpectacles
 
-LinSpectacles components can run directly from source on any Linux system meeting the minimum requirements - commonly Python3 and PyQt6.
+LinSpectacles components were designed to be portable and can run directly from source on **any Linux distro** meeting the minimum requirements — by default, Python3 and PyQt6.
 
 ### Directly from soure
 
-On any LinSpectacles applet root folder:
+On any extracted LinSpectacles applet root folder:
 
 ```bash
 python3 standalone.py
 ```
 
-Additionally, applets can be installed into the Hub by ```.zip``` drag-and-drop or via the Hub's graphical interface. Once installed, they can simply be launched through the Hub sidebar.
+Additionally, applets can be installed into the Hub by ```.zip``` drag-and-drop onto the Dashboard or via its intuitive graphical interface. Once installed, they can simply be launched through the Sidebar.
 
-On the LinSpectacles Hub root folder:
+On the extracted LinSpectacles Hub root folder:
 
 ```bash
 python3 main.py
@@ -217,7 +215,7 @@ python3 main.py
 
 ### Install as RPM-native packages
 
-LinSpectacles is additionally published for Fedora through **[COPR](https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/)**. Enable the repository:
+LinSpectacles is additionally published for Fedora-based distros through **[COPR](https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/)**. Enable the repository:
 
 ```bash
 sudo dnf copr enable brunonlinespace/linspectacles
@@ -268,11 +266,11 @@ Copyright © 2026 Bruno G. Machado
 ## License
 
 See the `LICENSE` file included with the source distribution for the
-licence applicable to this repository.
+license applicable to this repository.
 
 Individual applications distributed through or recognised by
 LinSpectacles may have their own licensing information and remain
-independently maintained projects.
+independently maintained sub-projects.
 
 ---
 
