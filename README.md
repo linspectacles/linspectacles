@@ -24,11 +24,11 @@ The project includes several standalone inspectors (the Applets) and a few live 
 
 ---
 
-## Applets — Definitive Index
+## Applets — definitive index
 
 Each LinSpectacles applet is independently useful and keeps its own Linux subsystem, acquisition sources and scope boundaries explicit.
 
-The index below follows a straightforward **Linux system-layer model** also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)** module.
+The index below follows a straightforward **Linux system-layer model**, also used by the **[Applet Organizer](https://github.com/linspectacles/linspectacles/tree/main/modules/applet_organizer)** module.
 
 ### Hardware
 
@@ -168,9 +168,9 @@ LinSpectacles applets share a common interaction language — inventory, search/
 
 ### Expose. Explore. Explain.
 
-By breaking the barriers that oftentimes extensive and obscure commands may bring and providing reliable information of their underlying systems, LinSpectacles serve as an excellent learning tool for newcomers and as a dependable aid for veterans alike.
+By breaking the barriers that oftentimes extensive and obscure commands may bring and providing reliable information of an underlying subsystem, LinSpectacles serve as an excellent learning tool for newcomers and as a dependable aid for veterans alike.
 
-LinSpectacles strives to become a reference in modular inspection tools that comprehensively offer breadth and depth of analysis into a Linux system.
+> LinSpectacles strives to become a reference in modular inspection tools that comprehensively offer breadth and depth of analysis into a Linux system.
 
 ---
 
@@ -255,7 +255,7 @@ With standard DNF weak-dependency settings, recommended packages are installed b
 
 ### Integration with Suite Pythoine
 
-Additionally, **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** is compatible with **[Suite Pythoine](https://github.com/pythoine/suite)** therefore benefits from its built-in component management infrastructure.
+Additionally, **[LinSpectacles Hub](https://github.com/linspectacles/linspectacles-hub)** is compatible with **[Suite Pythoine](https://github.com/pythoine/suite)** therefore can benefit from its built-in component management infrastructure.
 
 ---
 
