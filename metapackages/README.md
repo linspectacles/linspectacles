@@ -1,1 +1,1 @@
-This repo will be retired. Content moved to https://github.com/linspectacles/linspectacles.github.io/tree/main/metapackages/
+This repo will be retired. Latest content in https://github.com/linspectacles/linspectacles.github.io/tree/main/metapackages/
